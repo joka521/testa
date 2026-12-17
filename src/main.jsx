@@ -106,39 +106,22 @@ function Figurine3D(){
       capsule(root,mats.cloth,[s*.55,1.43,0],.135,.49).rotation.z=s*-.16;
       sphere(root,mats.cloth,[s*.61,1.12,.015],[.135,.19,.14]);
       capsule(root,mats.skin,[s*.63,.94,.015],.085,.18);
-      if(s===1){
-        // Main droite en doigt d'honneur : paume tournée vers l'avant,
-        // majeur bien dressé, autres doigts repliés.
-        sphere(root,mats.skin,[.69,.785,.075],[.125,.135,.07]);
-        capsule(root,mats.skin,[.70,.985,.085],.027,.205);
-        sphere(root,mats.skin,[.70,1.09,.085],[.027,.035,.027]);
-        // Doigts repliés, visibles au bas de la paume.
-        for(const [x,y] of [[.615,.68],[.665,.655],[.715,.655],[.765,.68]]){
-          capsule(root,mats.skin,[x,y,.105],.025,.075).rotation.z=.85;
-          sphere(root,mats.skin,[x+.025,y-.035,.105],[.027,.03,.027]);
-        }
-        // Pouce posé en travers des doigts.
-        capsule(root,mats.skin,[.79,.755,.12],.027,.105).rotation.z=1.15;
-        sphere(root,mats.skin,[.835,.72,.12],[.03,.032,.03]);
-      }else{
-        const palmX=s*.63;
-        sphere(root,mats.skin,[palmX,.785,.055],[.118,.135,.065]);
-        const fingerOffsets=[-.09,-.03,.03,.09];
-        const fingerLengths=[.125,.17,.155,.12];
-        fingerOffsets.forEach((offset,i)=>{
-          const x=palmX+offset*s;
-          const len=fingerLengths[i];
-          const startY=.705;
-          const endY=startY-len;
-          const radius=i===1?.018:.016;
-          const finger=capsule(root,mats.skin,[x,(startY+endY)/2,.07],radius,Math.max(.035,len-radius*2));
-          finger.rotation.z=s*(i===0?-.10:i===3?.08:0);
-          sphere(root,mats.skin,[x,endY,.07],[radius,radius*1.12,radius]);
-        });
-        const thumb=capsule(root,mats.skin,[s*.755,.755,.07],.023,.095);
-        thumb.rotation.z=s*-.82;
-        sphere(root,mats.skin,[s*.79,.71,.075],[.024,.028,.023]);
+      // Deux poings fermés, compacts et lisibles : paume arrondie,
+      // quatre doigts repliés devant et pouce posé en travers.
+      const fist=new THREE.Group();
+      fist.position.set(s*.63,.79,.055);
+      fist.scale.x=s;
+      root.add(fist);
+      sphere(fist,mats.skin,[0,0,0],[.125,.135,.075]);
+      // Relief des quatre doigts repliés sur la face avant du poing.
+      for(let i=0;i<4;i++){
+        const x=-.072+i*.048;
+        sphere(fist,mats.skin,[x,-.045,.061],[.027,.052,.025]);
+        sphere(fist,mats.skin,[x,-.075,.069],[.023,.025,.018]);
       }
+      // Pouce en diagonale au-dessus des doigts.
+      capsule(fist,mats.skin,[.087,-.005,.078],.031,.105).rotation.z=-.9;
+      sphere(fist,mats.skin,[.115,-.045,.082],[.032,.035,.027]);
       capsule(root,mats.black,[s*.19,.39,0],.17,.57);
       armor(root,mats.black,[s*.19,.09,.04],[.32,.19,.46],.07);
       armor(root,mats.dark,[s*.19,-.015,.09],[.34,.08,.49],.035);
