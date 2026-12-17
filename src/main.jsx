@@ -18,6 +18,7 @@ const items = [
   { id:'magnetic',n:'09',title:'Bouton magnétique',group:'Pointeur',desc:'Une attraction subtile vers le curseur.' },
   { id:'tilt',n:'10',title:'Inclinaison 3D',group:'3D',desc:'Une carte qui suit tes mouvements en relief.' },
   { id:'drag',n:'11',title:'Glisser et rebondir',group:'Physique',desc:'Attrape la matière, étire-la et regarde-la reprendre sa place.' },
+  { id:'wizard',n:'12',title:'Formulaire vivant',group:'Saisie',desc:'Une question à la fois. Tu avances à ton rythme.' },
 ];
 const spring = { type:'spring',stiffness:420,damping:26 };
 
@@ -255,7 +256,7 @@ function Figurine3D(){
 }
 
 function Demo({ item }) {
-  const [liked,setLiked]=useState(false),[enabled,setEnabled]=useState(false),[segment,setSegment]=useState('Création'),[query,setQuery]=useState(''),[menu,setMenu]=useState(false),[done,setDone]=useState(false),[holding,setHolding]=useState(false),[confirmed,setConfirmed]=useState(false),[progress,setProgress]=useState(0);
+  const [liked,setLiked]=useState(false),[enabled,setEnabled]=useState(false),[segment,setSegment]=useState('Création'),[query,setQuery]=useState(''),[menu,setMenu]=useState(false),[done,setDone]=useState(false),[holding,setHolding]=useState(false),[confirmed,setConfirmed]=useState(false),[progress,setProgress]=useState(0),[formStep,setFormStep]=useState(0),[lead,setLead]=useState({name:'',email:'',need:'Site web',message:''});
   const timer=useRef(null);
   const x=useMotionValue(0),y=useMotionValue(0);
   const sx=useSpring(x,{stiffness:180,damping:14}),sy=useSpring(y,{stiffness:180,damping:14});
@@ -266,7 +267,10 @@ function Demo({ item }) {
   const stopHold=()=>{if(!confirmed){clearInterval(timer.current);setHolding(false);setProgress(0)}};
   const pointerMove=e=>{const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left)/r.width-.5);y.set((e.clientY-r.top)/r.height-.5)};
   const pointerLeave=()=>{x.set(0);y.set(0)};
-  return <div className="demo-stage">
+  const updateLead=(key,value)=>setLead(v=>({...v,[key]:value}));
+  const formSteps=['Ton prénom','Ton adresse e-mail','Tu as besoin de quoi ?','Quelques précisions'];
+  const formValid=formStep===0?lead.name.trim().length>1:formStep===1?/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(lead.email):true;
+  return <div className={'demo-stage '+(item.id==='wizard'?'wizard-stage':'')}>
     {item.id==='heart'&&<motion.button className="heart-button" aria-label="Aimer" onClick={()=>setLiked(!liked)} whileTap={{scale:.72}} animate={liked?{scale:[1,1.38,.92,1.08,1],rotate:[0,-9,8,0]}:{scale:1}} transition={{duration:.55}}><Heart size={54} fill={liked?'currentColor':'none'} strokeWidth={1.5}/></motion.button>}
     {item.id==='toggle'&&<div className="inline-demo"><motion.button className={'switch '+(enabled?'on':'')} role="switch" aria-checked={enabled} onClick={()=>setEnabled(!enabled)} whileTap={{scaleX:1.12,scaleY:.88}} transition={spring}><motion.span layout transition={spring}/></motion.button><span className="demo-state">{enabled?'Activé':'Désactivé'}</span></div>}
     {item.id==='segments'&&<div className="segment-demo"><div className="segments">{['Création','Code','Aperçu'].map(s=><button key={s} onClick={()=>setSegment(s)} className={segment===s?'selected':''}>{segment===s&&<motion.i layoutId="segment-pill"/>}{s}</button>)}</div><span className="demo-state">Mode {segment} sélectionné</span></div>}
@@ -277,6 +281,22 @@ function Demo({ item }) {
     {item.id==='hold'&&<button className={'hold-button '+(confirmed?'confirmed':'')} onPointerDown={startHold} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold} onContextMenu={e=>e.preventDefault()}><motion.i animate={{width:progress+'%'}}/><span>{confirmed?<><Check size={15}/> Confirmation réussie</>:holding?'Encore un instant…':'Garder le doigt appuyé pour valider'}</span></button>}
     {item.id==='magnetic'&&<div className="magnetic-wrap" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left)/r.width-.5);y.set((e.clientY-r.top)/r.height-.5)}} onPointerLeave={pointerLeave}><motion.button className="magnetic-button" style={{x:magneticX,y:magneticY}} whileTap={{scale:.94}}>Attire-moi <ArrowUpRight size={16}/></motion.button></div>}
     {item.id==='tilt'&&<motion.div className="tilt-card" onPointerMove={pointerMove} onPointerLeave={pointerLeave} style={{rotateX,rotateY,transformPerspective:650}}><div className="tilt-orb"/><div className="tilt-content"><span>OBJET INTERACTIF</span><b>Bouge pour explorer.</b><small>INCLINAISON 3D · EN DIRECT</small></div></motion.div>}
+    {item.id==='wizard'&&<div className="wizard-demo">
+      <div className="wizard-top"><span>DEMANDE DE CONTACT</span><small>{formStep<4?`ÉTAPE ${formStep+1} / 4`:formStep===4?'RÉCAPITULATIF':'TERMINÉ'}</small></div>
+      <div className="wizard-progress"><motion.i animate={{width:formStep>=4?'100%':`${(formStep+1)*25}%`}}/></div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div className="wizard-question" key={formStep} initial={{opacity:0,x:18}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-14}} transition={{duration:.2}}>
+          {formStep===0&&<><label htmlFor="lead-name">Comment tu t'appelles ?</label><input id="lead-name" autoComplete="name" value={lead.name} onChange={e=>updateLead('name',e.target.value)} placeholder="Ton prénom…"/></>}
+          {formStep===1&&<><label htmlFor="lead-email">Où je peux te répondre ?</label><input id="lead-email" type="email" autoComplete="email" value={lead.email} onChange={e=>updateLead('email',e.target.value)} placeholder="toi@exemple.fr"/></>}
+          {formStep===2&&<><label>Quel est ton besoin ?</label><div className="wizard-choices">{['Site web','Application','Identité visuelle','Autre idée'].map(v=><button key={v} className={lead.need===v?'selected':''} onClick={()=>updateLead('need',v)}>{v}<span>{lead.need===v?'✓':'+'}</span></button>)}</div></>}
+          {formStep===3&&<><label htmlFor="lead-message">Raconte-moi rapidement…</label><textarea id="lead-message" rows="3" value={lead.message} onChange={e=>updateLead('message',e.target.value)} placeholder="Ton idée, même si elle n'est pas encore claire…"/></>}
+          {formStep===4&&<><label>On vérifie ensemble.</label><div className="wizard-summary"><p><small>PRÉNOM</small><b>{lead.name}</b></p><p><small>E-MAIL</small><b>{lead.email}</b></p><p><small>BESOIN</small><b>{lead.need}</b></p><p><small>PRÉCISIONS</small><b>{lead.message||'Rien à ajouter'}</b></p></div></>}
+          {formStep===5&&<div className="wizard-success"><span>✓</span><b>C'est dans la boîte !</b><small>Démo terminée. Aucune donnée n'a été envoyée.</small></div>}
+        </motion.div>
+      </AnimatePresence>
+      {formStep<5&&<div className="wizard-actions">{formStep>0&&<button className="wizard-back" onClick={()=>setFormStep(v=>v-1)}>← Retour</button>}<button className="wizard-next" disabled={formStep<2&&!formValid} onClick={()=>setFormStep(v=>v===4?5:v+1)}>{formStep===4?'Confirmer':formStep===3?'Voir le récapitulatif':'Continuer'} <span>→</span></button></div>}
+      <div className="wizard-foot">UNE QUESTION À LA FOIS · TU GARDES LA MAIN</div>
+    </div>}
     {item.id==='drag'&&<div className="drag-demo-wrap"><div className="drag-hint">ATTRAPE ET DÉPLACE</div><motion.div className="drag-object" drag dragConstraints={{left:-90,right:90,top:-28,bottom:28}} dragElastic={.72} dragMomentum dragTransition={{bounceStiffness:520,bounceDamping:16}} whileDrag={{scale:1.13,rotate:8,cursor:'grabbing'}} whileTap={{scale:.96}}><span/><b>DRAG</b></motion.div><div className="drag-floor"/></div>}
   </div>;
 }
@@ -331,7 +351,7 @@ function App(){
           <h1>Je bidouille.<br/><motion.span key={titleBurst} className="gradient-text title-explosion" initial={{opacity:0}} animate={{opacity:1}}><span className="title-word">{'Ça bouge.'.split('').map((letter,i)=><motion.span className="title-letter" key={`${titleBurst}-${i}`} initial={{x:(i%2?1:-1)*(42+i*6),y:(i%3-1)*54,rotate:(i%2?1:-1)*(32+i*5),scale:.25,opacity:0}} animate={{x:0,y:0,rotate:0,scale:1,opacity:1}} transition={{type:'spring',stiffness:220,damping:12,delay:i*.055}}>{letter===' '?'\u00a0':letter}</motion.span>)}</span></motion.span></h1>
           <div className="hero-chaos-row"><button className="chaos-button" onClick={triggerChaos}><Zap size={15}/> FAIS N’IMPORTE QUOI <span>↗</span></button><button className="title-replay" onClick={()=>setTitleBurst(v=>v+1)}>REFAIRE EXPLOSER LE TITRE</button></div>
           <p>Pas une agence. Pas une démo parfaite. Juste moi, du code, des idées qui me passent par la tête — et l’envie de voir ce qui se passe quand on appuie dessus.</p>
-          <div className="hero-meta"><span><Zap size={14}/> 11 trucs à tester</span><span><MousePointer2 size={14}/> Vas-y, touche.</span></div>
+          <div className="hero-meta"><span><Zap size={14}/> 12 trucs à tester</span><span><MousePointer2 size={14}/> Vas-y, touche.</span></div>
           <div className="hero-signature-line"><span>FAIT À LA MAIN (ENFIN, PRESQUE)</span><span>JOKA521 / 2026</span></div>
         </div>
         <div className="hero-art" aria-label="Affiche dessinée à la main pour le labo Joka">
