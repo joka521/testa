@@ -19,19 +19,13 @@ const items = [
 const spring = { type:'spring',stiffness:420,damping:26 };
 
 function Studio(){
-  const [preset,setPreset]=useState('nebula'),[power,setPower]=useState(70),[burst,setBurst]=useState(0),[copied,setCopied]=useState(false);
+  const [preset,setPreset]=useState('nebula'),[power,setPower]=useState(70),[burst,setBurst]=useState(0);
   const looks={
     nebula:{name:'NEBULA',a:'#8b7cff',b:'#38d9d0',c:'#f28bd8',desc:'Une nébuleuse vivante, douce et électrique.'},
     plasma:{name:'PLASMA',a:'#ff7b65',b:'#ffca70',c:'#ff4fa3',desc:'Une énergie chaude qui pulse et se contracte.'},
     ocean:{name:'ABYSS',a:'#42b8ff',b:'#45f0cf',c:'#557bff',desc:'Des courants lumineux dans une matière liquide.'}
   };
   const p=looks[preset];
-  const code=`<motion.div
-  animate={{ rotate: 360, scale: [1, ${(1+power/250).toFixed(2)}, 1] }}
-  transition={{ duration: ${(7-power/20).toFixed(1)}, repeat: Infinity, ease: "easeInOut" }}
-  style={{ borderRadius: "42%", background: "radial-gradient(circle, ${p.a}, ${p.b})" }}
-/>`;
-  const copy=async()=>{try{await navigator.clipboard.writeText(code);setCopied(true);setTimeout(()=>setCopied(false),1500)}catch{setCopied(false)}};
   return <section className="studio studio-v4">
     <div className="studio-heading"><div><div className="section-kicker"><Sparkles size={12}/> MOTION PLAYGROUND / 01</div><h2>Enter the <span>Motion Lab</span></h2><p>Choisis une matière. Touche la scène. Regarde-la prendre vie.</p></div><span className="studio-live"><i/> REAL-TIME</span></div>
     <div className="lab-layout">
@@ -55,7 +49,6 @@ function Studio(){
         <button className="lab-reset" onClick={()=>{setPreset('nebula');setPower(70);setBurst(v=>v+1)}}><RotateCcw size={13}/> Reset scene</button>
       </div>
     </div>
-    <div className="lab-code"><div className="code-head"><span><Code2 size={14}/> GENERATED MOTION / JSX</span><button onClick={copy}><Copy size={13}/>{copied?'Copié !':'Copier le code'}</button></div><pre><code>{code}</code></pre></div>
   </section>;
 }
 function Demo({ item }) {
@@ -92,7 +85,7 @@ function App(){
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><Sparkles size={17}/></span><span>MOTION<span className="brand-light">LAB</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Playground</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
-      <section className="hero"><div className="eyebrow"><span className="pulse-dot"/> MICRO-INTERACTIONS PLAYGROUND</div><h1>Small details.<br/><span className="gradient-text">Big feelings.</span></h1><p>Dix expériences pour donner du caractère à une interface. Clique, survole, maintiens — chaque composant est vivant.</p><div className="hero-meta"><span><Zap size={14}/> 10 interactions</span><span><Code2 size={14}/> React + Framer Motion</span><span><MousePointer2 size={14}/> À toi de jouer</span></div></section>
+      <section className="hero"><div className="eyebrow"><span className="pulse-dot"/> MICRO-INTERACTIONS PLAYGROUND</div><h1>Small details.<br/><span className="gradient-text">Big feelings.</span></h1><p>Une vitrine d’expériences interactives. Explore les matières, les mouvements, les lumières et les interfaces — tout est vivant.</p><div className="hero-meta"><span><Zap size={14}/> 10 expériences</span><span><Code2 size={14}/> INTERACTIVE DESIGN</span><span><MousePointer2 size={14}/> À toi de jouer</span></div></section>
       <Studio/>
       <section className="library"><div className="library-head"><div><div className="section-kicker">THE PLAYGROUND</div><h2>Explore les interactions <span>({visible.length.toString().padStart(2,'0')})</span></h2></div><label className="filter-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Filtrer les démos…"/>{search&&<button onClick={()=>setSearch('')}><X size={13}/></button>}</label></div>
       <div className="filters">{groups.map(g=><button key={g} className={filter===g?'chosen':''} onClick={()=>setFilter(g)}>{g}</button>)}</div>
