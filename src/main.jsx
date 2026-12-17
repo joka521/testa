@@ -260,7 +260,7 @@ function Demo({ item }) {
   const x=useMotionValue(0),y=useMotionValue(0);
   const sx=useSpring(x,{stiffness:180,damping:14}),sy=useSpring(y,{stiffness:180,damping:14});
   const rotateX=useTransform(sy,[-.5,.5],[10,-10]),rotateY=useTransform(sx,[-.5,.5],[-12,12]);
-  const magneticX=useTransform(sx,v=>v*24),magneticY=useTransform(sy,v=>v*18);
+  const magneticX=useTransform(sx,v=>v*30),magneticY=useTransform(sy,v=>v*22);
   useEffect(()=>()=>clearInterval(timer.current),[]);
   const startHold=e=>{e.preventDefault();if(confirmed)return;setHolding(true);setProgress(0);const start=Date.now();timer.current=setInterval(()=>{const value=Math.min(100,(Date.now()-start)/1200*100);setProgress(value);if(value>=100){clearInterval(timer.current);setHolding(false);setConfirmed(true)}},16)};
   const stopHold=()=>{if(!confirmed){clearInterval(timer.current);setHolding(false);setProgress(0)}};
@@ -275,7 +275,7 @@ function Demo({ item }) {
     {item.id==='skeleton'&&<div className="skeleton-demo"><div className="sk-row"><div className="sk-avatar"/><div className="sk-copy"><i/><i/></div></div><i/><i className="short"/><i className="medium"/></div>}
     {item.id==='morph'&&<motion.button className={'morph-button '+(done?'success':'')} onClick={()=>setDone(!done)} layout transition={spring}>{done?<Check size={23}/>:<>Valider la demande <ArrowUpRight size={15}/></>}</motion.button>}
     {item.id==='hold'&&<button className={'hold-button '+(confirmed?'confirmed':'')} onPointerDown={startHold} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold} onContextMenu={e=>e.preventDefault()}><motion.i animate={{width:progress+'%'}}/><span>{confirmed?<><Check size={15}/> Confirmation réussie</>:holding?'Encore un instant…':'Garder le doigt appuyé pour valider'}</span></button>}
-    {item.id==='magnetic'&&<motion.button className="magnetic-button" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left)/r.width-.5);y.set((e.clientY-r.top)/r.height-.5)}} onPointerLeave={pointerLeave} style={{x:magneticX,y:magneticY}}>Attire-moi <ArrowUpRight size={16}/></motion.button>}
+    {item.id==='magnetic'&&<div className="magnetic-wrap" onPointerMove={e=>{if(e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left)/r.width-.5);y.set((e.clientY-r.top)/r.height-.5)}} onPointerLeave={pointerLeave}><motion.button className="magnetic-button" style={{x:magneticX,y:magneticY}} whileTap={{scale:.94}}>Attire-moi <ArrowUpRight size={16}/></motion.button></div>}
     {item.id==='tilt'&&<motion.div className="tilt-card" onPointerMove={pointerMove} onPointerLeave={pointerLeave} style={{rotateX,rotateY,transformPerspective:650}}><div className="tilt-orb"/><div className="tilt-content"><span>OBJET INTERACTIF</span><b>Bouge pour explorer.</b><small>INCLINAISON 3D · EN DIRECT</small></div></motion.div>}
     {item.id==='drag'&&<div className="drag-demo-wrap"><div className="drag-hint">ATTRAPE ET DÉPLACE</div><motion.div className="drag-object" drag dragConstraints={{left:-90,right:90,top:-28,bottom:28}} dragElastic={.72} dragMomentum dragTransition={{bounceStiffness:520,bounceDamping:16}} whileDrag={{scale:1.13,rotate:8,cursor:'grabbing'}} whileTap={{scale:.96}}><span/><b>DRAG</b></motion.div><div className="drag-floor"/></div>}
   </div>;
