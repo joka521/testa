@@ -117,3 +117,15 @@
 .fig-note{font-size:10px;line-height:1.7;color:var(--faint);margin:auto 0 0}
 @media(max-width:700px){.figurine-heading{display:block}.figurine-index{display:inline-block;margin-top:14px}.figurine-layout{grid-template-columns:1fr}.figurine-stage{min-height:410px}.figurine-controls{gap:12px}.fig-finishes{grid-template-columns:repeat(3,1fr)}.fig-finishes button{justify-content:center;flex-direction:column;gap:6px;padding:9px 3px}.fig-note{margin-top:5px}}
 @media(prefers-reduced-motion:reduce){.fig-turntable{animation:none}}
+
+
+/* Real WebGL viewport overrides */
+.real-3d-stage{display:block;min-height:500px;background:radial-gradient(ellipse at 50% 45%,#1a2940,#090d18 72%)}
+.real-3d-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.real-3d-canvas:active{cursor:grabbing}
+.real-3d-canvas canvas{display:block;width:100%;height:100%;outline:0}
+.real-3d-stage .fig-stage-label{z-index:3;pointer-events:none}
+.fig-finishes .finish-chrome{background:linear-gradient(135deg,#fff,#899bb6,#eaf4ff)}
+.fig-finishes .finish-neon{background:linear-gradient(135deg,#b49aff,#38218b,#67f3dd)}
+.fig-finishes .finish-gold{background:linear-gradient(135deg,#fff0b0,#b8792c,#fff1bf)}
+@media(max-width:700px){.real-3d-stage{min-height:420px}}
