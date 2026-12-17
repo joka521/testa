@@ -282,17 +282,21 @@ function Demo({ item }) {
 }
 
 function App(){
-  const [dark,setDark]=useState(true),[page,setPage]=useState('playground'),[filter,setFilter]=useState('Tout'),[search,setSearch]=useState('');
+  const [dark,setDark]=useState(true),[page,setPage]=useState('playground'),[filter,setFilter]=useState('Tout'),[search,setSearch]=useState(''),[titleBurst,setTitleBurst]=useState(0),[chaos,setChaos]=useState(false);
+  const chaosTimer=useRef(null);
+  const triggerChaos=()=>{setChaos(false);window.clearTimeout(chaosTimer.current);requestAnimationFrame(()=>setChaos(true));chaosTimer.current=window.setTimeout(()=>setChaos(false),1850)};
+  useEffect(()=>()=>window.clearTimeout(chaosTimer.current),[]);
   const reduced=useReducedMotion(),groups=['Tout',...new Set(items.map(i=>i.group))];
   const visible=items.filter(i=>(filter==='Tout'||i.group===filter)&&(i.title+i.desc+i.group).toLowerCase().includes(search.toLowerCase()));
-  return <div className={dark?'app dark':'app light'}>
+  return <div className={(dark?'app dark':'app light')+(chaos?' chaos-burst':'')}>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><span className="brand-monogram">j.</span></span><span>JOKA<span className="brand-light"> — LE LABO</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
       <section className="hero hero-signature">
         <div className="hero-copy">
           <div className="eyebrow"><span className="pulse-dot"/> COIN DE TEST / OUVERT TARD</div>
-          <h1>Je bidouille.<br/><span className="gradient-text">Ça bouge.</span></h1>
+          <h1>Je bidouille.<br/><motion.span key={titleBurst} className="gradient-text title-explosion" initial={titleBurst?{opacity:0}:false} animate={{opacity:1}}><span className="title-word">{'Ça bouge.'.split('').map((letter,i)=><motion.span className="title-letter" key={`${titleBurst}-${i}`} initial={titleBurst?{x:(i%2?1:-1)*(34+i*5),y:(i%3-1)*42,rotate:(i%2?1:-1)*(25+i*4),scale:.35,opacity:0}:false} animate={{x:0,y:0,rotate:0,scale:1,opacity:1}} transition={{type:'spring',stiffness:260,damping:13,delay:i*.035}}>{letter===' '?'\u00a0':letter}</motion.span>)}</span></motion.span></h1>
+          <div className="hero-chaos-row"><button className="chaos-button" onClick={triggerChaos}><Zap size={15}/> FAIS N’IMPORTE QUOI <span>↗</span></button><button className="title-replay" onClick={()=>setTitleBurst(v=>v+1)}>REFAIRE EXPLOSER LE TITRE</button></div>
           <p>Pas une agence. Pas une démo parfaite. Juste moi, du code, des idées qui me passent par la tête — et l’envie de voir ce qui se passe quand on appuie dessus.</p>
           <div className="hero-meta"><span><Zap size={14}/> 11 trucs à tester</span><span><MousePointer2 size={14}/> Vas-y, touche.</span></div>
           <div className="hero-signature-line"><span>FAIT À LA MAIN (ENFIN, PRESQUE)</span><span>JOKA521 / 2026</span></div>
