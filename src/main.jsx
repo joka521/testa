@@ -289,7 +289,7 @@ function App(){
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><span className="brand-monogram">j.</span></span><span>JOKA<span className="brand-light"> — LE LABO</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
-      <sect<section className="hero hero-signature">
+      <section className="hero hero-signature">
         <div className="hero-copy">
           <div className="eyebrow"><span className="pulse-dot"/> COIN DE TEST / OUVERT TARD</div>
           <h1>Je bidouille.<br/><span className="gradient-text">Ça bouge.</span></h1>
