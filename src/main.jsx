@@ -282,13 +282,15 @@ function Demo({ item }) {
 }
 
 function App(){
-  const [dark,setDark]=useState(true),[page,setPage]=useState('playground'),[filter,setFilter]=useState('Tout'),[search,setSearch]=useState(''),[titleBurst,setTitleBurst]=useState(1),[chaos,setChaos]=useState(false);
+  const [dark,setDark]=useState(true),[page,setPage]=useState('playground'),[filter,setFilter]=useState('Tout'),[search,setSearch]=useState(''),[titleBurst,setTitleBurst]=useState(0),[introTear,setIntroTear]=useState(true),[chaos,setChaos]=useState(false);
   const chaosTimer=useRef(null);
   const triggerChaos=()=>{setChaos(false);window.clearTimeout(chaosTimer.current);requestAnimationFrame(()=>setChaos(true));chaosTimer.current=window.setTimeout(()=>setChaos(false),1850)};
   useEffect(()=>()=>window.clearTimeout(chaosTimer.current),[]);
+  useEffect(()=>{const timer=window.setTimeout(()=>setIntroTear(false),1450);return()=>window.clearTimeout(timer)},[]);
   const reduced=useReducedMotion(),groups=['Tout',...new Set(items.map(i=>i.group))];
   const visible=items.filter(i=>(filter==='Tout'||i.group===filter)&&(i.title+i.desc+i.group).toLowerCase().includes(search.toLowerCase()));
   return <div className={(dark?'app dark':'app light')+(chaos?' chaos-burst':'')}>
+    {introTear&&<div className="intro-tear" aria-hidden="true"><div className="tear-top"><span className="tear-stamp">J. / LE LABO</span><b>ON ARRACHE LE DÉCOR.</b></div><div className="tear-bottom"><span>FAIT À LA MAIN — JOKA521</span></div></div>}
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><span className="brand-monogram">j.</span></span><span>JOKA<span className="brand-light"> — LE LABO</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
