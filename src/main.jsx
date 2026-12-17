@@ -269,7 +269,7 @@ function Demo({ item }) {
   const pointerLeave=()=>{x.set(0);y.set(0)};
   const updateLead=(key,value)=>setLead(v=>({...v,[key]:value}));
   const formSteps=['Ton prénom','Ton adresse e-mail','Tu as besoin de quoi ?','Quelques précisions'];
-  const formValid=formStep===0?lead.name.trim().length>1:formStep===1?/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(lead.email):true;
+  const formValid=formStep===0?lead.name.trim().length>1:formStep===1?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email):true;
   return <div className={'demo-stage '+(item.id==='wizard'?'wizard-stage':'')}>
     {item.id==='heart'&&<motion.button className="heart-button" aria-label="Aimer" onClick={()=>setLiked(!liked)} whileTap={{scale:.72}} animate={liked?{scale:[1,1.38,.92,1.08,1],rotate:[0,-9,8,0]}:{scale:1}} transition={{duration:.55}}><Heart size={54} fill={liked?'currentColor':'none'} strokeWidth={1.5}/></motion.button>}
     {item.id==='toggle'&&<div className="inline-demo"><motion.button className={'switch '+(enabled?'on':'')} role="switch" aria-checked={enabled} onClick={()=>setEnabled(!enabled)} whileTap={{scaleX:1.12,scaleY:.88}} transition={spring}><motion.span layout transition={spring}/></motion.button><span className="demo-state">{enabled?'Activé':'Désactivé'}</span></div>}
