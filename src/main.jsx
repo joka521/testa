@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Check, Code2, Copy, Heart, Layers3, Menu, Moon, MousePointer2, Search, SlidersHorizontal, Sparkles, Sun, X, Zap, RotateCcw } from 'lucide-react';
@@ -76,36 +77,49 @@ function Figurine3D(){
     };
     const sphere=(parent,mat,pos,scale,geo)=>{const m=new THREE.Mesh(geo||new THREE.SphereGeometry(1,32,24),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
     const capsule=(parent,mat,pos,r,len)=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,8,16),mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
-    // Collector body: layered, sculpted armor rather than flat cut-out shapes.
-    sphere(root,mats.dark,[0,1.22,0],[.57,.72,.34]);
-    sphere(root,mats.metal,[0,1.43,.015],[.52,.47,.355]);
-    sphere(root,mats.glow,[0,1.42,.335],[.16,.19,.035]);
-    sphere(root,mats.metal,[0,2.12,0],[.39,.43,.34]);
-    sphere(root,mats.dark,[0,2.39,-.015],[.405,.22,.35]);
-    // Faceplate and eyes
-    sphere(root,mats.skin,[0,2.08,.285],[.29,.22,.105]);
-    sphere(root,mats.glow,[-.115,2.12,.378],[.045,.025,.018]);
-    sphere(root,mats.glow,[.115,2.12,.378],[.045,.025,.018]);
-    sphere(root,mats.dark,[0,1.88,.18],[.14,.055,.12]);
-    // Neck, shoulder armor and arms
-    capsule(root,mats.dark,[0,1.78,0],.15,.18);
-    sphere(root,mats.metal,[-.51,1.66,0],[.24,.23,.27]);
-    sphere(root,mats.metal,[.51,1.66,0],[.24,.23,.27]);
-    capsule(root,mats.dark,[-.66,1.25,0],.14,.53).rotation.z=-.12;
-    capsule(root,mats.dark,[.66,1.25,0],.14,.53).rotation.z=.12;
-    sphere(root,mats.glow,[-.69,.91,.06],[.16,.16,.16]);
-    sphere(root,mats.glow,[.69,.91,.06],[.16,.16,.16]);
-    // Legs, knee guards and boots
-    capsule(root,mats.dark,[-.23,.48,0],.19,.55);
-    capsule(root,mats.dark,[.23,.48,0],.19,.55);
-    sphere(root,mats.metal,[-.23,.43,.17],[.17,.16,.09]);
-    sphere(root,mats.metal,[.23,.43,.17],[.17,.16,.09]);
-    sphere(root,mats.black,[-.23,.13,.09],[.23,.15,.34]);
-    sphere(root,mats.black,[.23,.13,.09],[.23,.15,.34]);
-    // Chest insignia and seams
-    const stripe=sphere(root,mats.glow,[0,1.52,.36],[.035,.2,.018]);
-    stripe.rotation.z=.2;
-    const belt=new THREE.Mesh(new THREE.TorusGeometry(.39,.035,8,48),mats.glow);belt.position.set(0,1.03,0);belt.rotation.x=Math.PI/2;root.add(belt);
+    // Silhouette humanoïde : plaques d’armure profilées, articulations discrètes et proportions plus naturelles.
+    const armor=(parent,mat,pos,size,r=.09)=>sphere(parent,mat,pos,size,new RoundedBoxGeometry(size[0],size[1],size[2],5,r));
+    const joint=(pos,scale)=>sphere(root,mats.dark,pos,scale);
+    // Bassin et taille
+    armor(root,mats.dark,[0,.99,0],[.62,.38,.38],.1);
+    armor(root,mats.metal,[0,1.12,.025],[.54,.28,.39],.09);
+    armor(root,mats.black,[0,.77,0],[.48,.28,.34],.08);
+    // Torse : plastron large, épaules dessinées et panneaux superposés
+    armor(root,mats.dark,[0,1.48,0],[.91,.76,.43],.14);
+    armor(root,mats.metal,[0,1.53,.075],[.82,.62,.43],.13);
+    armor(root,mats.dark,[0,1.29,.29],[.57,.22,.12],.045);
+    armor(root,mats.glow,[0,1.58,.305],[.22,.25,.045],.055);
+    armor(root,mats.black,[0,1.84,.22],[.48,.12,.12],.035);
+    // Cou et casque à visière, plus proche d’une figurine articulée
+    capsule(root,mats.dark,[0,1.98,0],.14,.16);
+    armor(root,mats.metal,[0,2.34,0],[.57,.62,.49],.16);
+    armor(root,mats.dark,[0,2.59,-.015],[.59,.23,.5],.09);
+    armor(root,mats.black,[0,2.34,.235],[.47,.22,.075],.055);
+    armor(root,mats.glow,[0,2.35,.28],[.34,.075,.035],.025);
+    sphere(root,mats.glow,[-.19,2.35,.29],[.025,.025,.018]);
+    sphere(root,mats.glow,[.19,2.35,.29],[.025,.025,.018]);
+    // Épaules, bras segmentés, coudes et gantelets
+    for(const s of [-1,1]){
+      armor(root,mats.metal,[s*.55,1.76,0],[.38,.34,.43],.12).rotation.z=s*-.12;
+      armor(root,mats.dark,[s*.62,1.42,0],[.27,.48,.3],.09).rotation.z=s*-.07;
+      joint([s*.65,1.14,0],[.16,.16,.16]);
+      armor(root,mats.metal,[s*.68,.91,.015],[.29,.43,.31],.09).rotation.z=s*.045;
+      armor(root,mats.dark,[s*.69,.65,.025],[.28,.19,.3],.065);
+      armor(root,mats.black,[s*.69,.48,.055],[.23,.22,.25],.07);
+      // Cuisses et tibias séparés par des genouillères
+      armor(root,mats.dark,[s*.235,.47,0],[.34,.58,.36],.11);
+      armor(root,mats.metal,[s*.235,.49,.19],[.29,.32,.09],.045);
+      armor(root,mats.dark,[s*.235,.105,.015],[.29,.48,.32],.09);
+      armor(root,mats.metal,[s*.235,.13,.18],[.25,.25,.075],.04);
+      armor(root,mats.black,[s*.235,-.12,.12],[.39,.22,.52],.075);
+    }
+    // Détails d’assemblage, plaques latérales et ceinture technique
+    armor(root,mats.glow,[0,1.04,.235],[.28,.055,.035],.018);
+    for(const s of [-1,1]){
+      armor(root,mats.black,[s*.39,1.5,.265],[.12,.35,.08],.025);
+      sphere(root,mats.glow,[s*.4,1.51,.315],[.025,.09,.018]);
+    }
+    const belt=new THREE.Mesh(new THREE.TorusGeometry(.34,.025,8,48),mats.glow);belt.position.set(0,.94,0);belt.rotation.x=Math.PI/2;root.add(belt);
     // Display plinth and ground
     const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.8,.88,.18,64),mats.dark);plinth.position.y=-.04;plinth.castShadow=true;plinth.receiveShadow=true;scene.add(plinth);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(.79,.018,8,80),mats.glow);ring.rotation.x=Math.PI/2;ring.position.y=.055;scene.add(ring);
