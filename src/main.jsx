@@ -89,33 +89,39 @@ function Figurine3D(){
     armor(root,mats.cloth,[0,1.48,0],[.94,.83,.49],.2);
     armor(root,mats.cloth,[0,1.77,-.015],[.52,.25,.43],.12);
     armor(root,mats.black,[0,1.16,.255],[.42,.3,.045],.07);
+    // Capuche visible depuis l'arrière, avec ouverture et couture périphérique.
+    sphere(root,mats.cloth,[0,1.82,-.255],[.36,.34,.22]);
+    const hoodEdge=new THREE.TorusGeometry(.255,.018,8,48,Math.PI);
+    const hoodTrim=new THREE.Mesh(hoodEdge,mats.dark);hoodTrim.position.set(0,1.86,-.425);hoodTrim.rotation.x=Math.PI/2;root.add(hoodTrim);
     sphere(root,mats.black,[0,1.88,-.16],[.34,.34,.2]);
     for(const s of [-1,1]){
       capsule(root,mats.cloth,[s*.12,1.28,.275],.012,.22);
       sphere(root,mats.black,[s*.12,1.16,.28],[.025,.035,.025]);
     }
     for(const s of [-1,1]){
-      capsule(root,mats.cloth,[s*.56,1.43,0],.17,.48).rotation.z=s*-.18;
-      sphere(root,mats.cloth,[s*.64,1.12,.015],[.17,.2,.17]);
-      capsule(root,mats.skin,[s*.65,.94,.015],.105,.18);
-      // Paume, doigts séparés et pouce opposable : une vraie main lisible en rotation.
-      sphere(root,mats.skin,[s*.65,.77,.045],[.125,.125,.075]);
-      const fingerX=[-.085,-.028,.029,.086];
-      const fingerLen=[.135,.17,.16,.125];
+      capsule(root,mats.cloth,[s*.55,1.43,0],.135,.49).rotation.z=s*-.16;
+      sphere(root,mats.cloth,[s*.61,1.12,.015],[.135,.19,.14]);
+      capsule(root,mats.skin,[s*.63,.94,.015],.085,.18);
+      // Main agrandie : paume distincte, quatre doigts écartés et pouce opposable.
+      const palmX=s*.63;
+      sphere(root,mats.skin,[palmX,.775,.055],[.135,.145,.075]);
+      const fingerX=[-.105,-.038,.038,.105];
+      const fingerLen=[.145,.19,.18,.14];
       fingerX.forEach((dx,i)=>{
-        const x=s*.65+dx;
+        const x=palmX+dx;
         const len=fingerLen[i];
-        const f=capsule(root,mats.skin,[x,.665-len*.18,.055],.025,len);
-        f.rotation.z=s*-.035;
-        sphere(root,mats.skin,[x,.665-len*.68,.055],[.026,.028,.026]);
+        const f=capsule(root,mats.skin,[x,.665-len*.2,.075],.021,len);
+        f.rotation.z=s*(i===0?-.10:i===3?.08:0);
+        sphere(root,mats.skin,[x,.665-len*.72,.075],[.022,.025,.022]);
+        sphere(root,mats.skinLight,[x,.79,.119],[.019,.018,.012]);
       });
-      const thumb=capsule(root,mats.skin,[s*.79,.755,.065],.029,.13);
-      thumb.rotation.z=s*-.78;
-      sphere(root,mats.skin,[s*.835,.705,.07],[.03,.035,.03]);
-      // Plis de paume et petites articulations.
-      for(let k=0;k<3;k++){
-        const crease=new THREE.Mesh(new THREE.TorusGeometry(.025,.004,5,14,Math.PI),mats.skinLight);
-        crease.position.set(s*.65+(.0+(k-1)*.025),.785,.112);
+      const thumb=capsule(root,mats.skin,[s*.775,.765,.065],.026,.145);
+      thumb.rotation.z=s*-.88;
+      sphere(root,mats.skin,[s*.83,.71,.075],[.027,.035,.025]);
+      // Deux plis discrets dans la paume, visibles de face.
+      for(let k=0;k<2;k++){
+        const crease=new THREE.Mesh(new THREE.TorusGeometry(.032,.0035,5,18,Math.PI),mats.skinLight);
+        crease.position.set(palmX,.79-k*.035,.126);
         crease.rotation.set(0,0,Math.PI);
         root.add(crease);
       }
@@ -142,7 +148,13 @@ function Figurine3D(){
       sphere(root,mats.beard,[s*.13,2.16,.325],[.14,.085,.075]);
       sphere(root,mats.beard,[s*.18,1.99,.27],[.15,.16,.13]);
     }
+    // Relief du nez, des oreilles et du regard pour mieux structurer le visage.
     sphere(root,mats.skin,[0,2.25,.34],[.065,.105,.09]);
+    for(const s of [-1,1]){
+      sphere(root,mats.skin,[s*.397,2.31,.018],[.035,.075,.045]);
+      sphere(root,mats.beard,[s*.15,2.405,.326],[.072,.022,.025]);
+      sphere(root,mats.skinLight,[s*.145,2.325,.342],[.052,.012,.012]);
+    }
     sphere(root,mats.skin,[-.035,2.205,.39],[.035,.025,.035]);
     sphere(root,mats.skin,[.035,2.205,.39],[.035,.025,.035]);
     // Barbe dense et moustache, dessinant la mâchoire et le menton.
@@ -184,6 +196,11 @@ function Figurine3D(){
     seam([[-.18,1.83,.21],[0,1.78,.245],[.18,1.83,.21]],.008,mats.dark);
     seam([[-.42,1.3,.16],[-.3,1.24,.2],[-.2,1.2,.22]],.008,mats.dark);
     seam([[.42,1.3,.16],[.3,1.24,.2],[.2,1.2,.22]],.008,mats.dark);
+    // Panneau dorsal et plis du tissu : le dos reste travaillé pendant la rotation.
+    seam([[-.36,1.78,-.252],[-.25,1.62,-.255],[0,1.57,-.258],[.25,1.62,-.255],[.36,1.78,-.252]],.012,mats.dark);
+    seam([[0,1.48,-.252],[0,1.28,-.255],[.04,1.12,-.22]],.009,mats.dark);
+    seam([[-.34,1.28,-.18],[-.22,1.22,-.245],[-.12,1.18,-.25]],.008,mats.dark);
+    seam([[.34,1.28,-.18],[.22,1.22,-.245],[.12,1.18,-.25]],.008,mats.dark);
 
     // Display plinth and ground
     const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.8,.88,.18,64),mats.dark);plinth.position.y=-.04;plinth.castShadow=true;plinth.receiveShadow=true;scene.add(plinth);
