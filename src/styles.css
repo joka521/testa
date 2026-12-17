@@ -405,13 +405,18 @@ button{-webkit-tap-highlight-color:transparent}
 
 
 /* Ouverture du Joka Lab — déchirure de papier au lancement */
-.intro-tear{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;background:transparent}
-.tear-top,.tear-bottom{position:absolute;left:0;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;background-color:#e9e3d5;color:#24221d;background-image:radial-gradient(#393328 0.6px,transparent .6px);background-size:5px 5px}
-.tear-top{top:0;height:54%;clip-path:polygon(0 0,100% 0,100% 91%,94% 96%,88% 91%,82% 100%,75% 93%,68% 98%,61% 91%,54% 100%,47% 93%,40% 99%,33% 91%,26% 98%,19% 92%,12% 100%,6% 93%,0 98%);animation:tear-open-top 2.2s cubic-bezier(.68,0,.22,1) forwards}
-.tear-bottom{top:47%;height:54%;justify-content:flex-end;padding-bottom:30px;clip-path:polygon(0 2%,6% 0,12% 8%,19% 0,26% 7%,33% 0,40% 9%,47% 1%,54% 9%,61% 0,68% 8%,75% 0,82% 9%,88% 1%,94% 8%,100% 0,100% 100%,0 100%);animation:tear-open-bottom 2.2s cubic-bezier(.68,0,.22,1) forwards}
-.tear-stamp{font:900 clamp(42px,10vw,90px)/.85 'DM Mono';letter-spacing:-.13em;color:#e34f2c;transform:rotate(-5deg);text-shadow:3px 3px 0 #24221d}
-.tear-top b{margin-top:22px;font:9px 'DM Mono';letter-spacing:.18em}
-.tear-bottom span{font:8px 'DM Mono';letter-spacing:.16em;color:#847b6d}
-@keyframes tear-open-top{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(1.5%) rotate(-.5deg)}100%{transform:translateY(-110%) rotate(-2deg)}}
-@keyframes tear-open-bottom{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(-1.5%) rotate(.5deg)}100%{transform:translateY(110%) rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){.tear-top,.tear-bottom{animation-duration:1.2s;animation-timing-function:ease-out}}
+.intro-tear{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden;background:transparent}
+.tear-top,.tear-bottom{position:absolute;left:0;width:100%;height:53%;background-color:#e9e3d5;background-image:radial-gradient(#393328 .6px,transparent .6px);background-size:5px 5px;will-change:transform}
+.tear-top{top:0;clip-path:polygon(0 0,100% 0,100% 91%,94% 96%,88% 91%,82% 100%,75% 93%,68% 98%,61% 91%,54% 100%,47% 93%,40% 99%,33% 91%,26% 98%,19% 92%,12% 100%,6% 93%,0 98%);animation:tear-open-top 1.9s cubic-bezier(.72,0,.24,1) 0.35s forwards}
+.tear-bottom{top:47%;clip-path:polygon(0 2%,6% 0,12% 8%,19% 0,26% 7%,33% 0,40% 9%,47% 1%,54% 9%,61% 0,68% 8%,75% 0,82% 9%,88% 1%,94% 8%,100% 0,100% 100%,0 100%);animation:tear-open-bottom 1.9s cubic-bezier(.72,0,.24,1) 0.35s forwards}
+.tear-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#24221d;z-index:2;animation:tear-brand-out .65s ease 1.1s forwards}
+.tear-mark{width:64px;height:64px;border:1.5px solid #24221d;border-radius:18px;display:grid;place-items:center;font:900 35px Manrope;letter-spacing:-.12em;color:#e34f2c;transform:rotate(-7deg);box-shadow:4px 4px 0 #24221d}
+.tear-center b{font:900 13px 'DM Mono';letter-spacing:.16em}
+.tear-center small{font:8px 'DM Mono';letter-spacing:.14em;color:#847b6d}
+.tear-center i{display:block;width:130px;height:2px;background:#b8ad99;overflow:hidden;margin-top:12px}
+.tear-center i em{display:block;width:45%;height:100%;background:#e34f2c;animation:tear-progress 1.45s ease-in-out both}
+@keyframes tear-open-top{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(1.5%) rotate(-.5deg)}100%{transform:translateY(-112%) rotate(-2.5deg)}}
+@keyframes tear-open-bottom{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(-1.5%) rotate(.5deg)}100%{transform:translateY(112%) rotate(2.5deg)}}
+@keyframes tear-brand-out{to{opacity:0;transform:scale(.92)}}
+@keyframes tear-progress{from{transform:translateX(-120%)}to{transform:translateX(240%)}}
+@media(prefers-reduced-motion:reduce){.tear-top,.tear-bottom{animation-duration:1.1s!important;animation-delay:0s!important}.tear-center{animation-duration:.4s!important;animation-delay:.45s!important}}
