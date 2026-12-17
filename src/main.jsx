@@ -51,6 +51,44 @@ function Studio(){
     </div>
   </section>;
 }
+
+function Figurine3D(){
+  const [finish,setFinish]=useState('chrome');
+  const [spinning,setSpinning]=useState(true);
+  const [turn,setTurn]=useState(0);
+  const finishes={chrome:{label:'CHROME',a:'#d8e5f5',b:'#7187a8',c:'#8df3e7'},neon:{label:'NÉON',a:'#a58aff',b:'#5034a8',c:'#5ef0dc'},gold:{label:'OR',a:'#ffe2a0',b:'#a66a2c',c:'#fff0c4'}};
+  const f=finishes[finish];
+  return <section className="figurine-section">
+    <div className="figurine-heading"><div><div className="section-kicker">OBJET 3D / PIÈCE DE COLLECTION</div><h2>Une figurine.<br/><span>Un autre angle.</span></h2><p>Un personnage stylisé en volume, à observer sous tous les angles.</p></div><span className="figurine-index">FIG. 001 — 360°</span></div>
+    <div className="figurine-layout">
+      <div className="figurine-stage" style={{'--fig-a':f.a,'--fig-b':f.b,'--fig-c':f.c}}>
+        <div className="fig-backdrop"/><div className="fig-halo"/>
+        <motion.div className="fig-turntable" animate={{rotateY:spinning?360:turn}} transition={spinning?{duration:12,repeat:Infinity,ease:'linear'}:{type:'spring',stiffness:90,damping:18}}>
+          <div className="fig-shadow"/>
+          <div className="fig-character">
+            <div className="fig-head"><i className="fig-hair"/><i className="fig-face"/><i className="fig-eye eye-left"/><i className="fig-eye eye-right"/></div>
+            <div className="fig-neck"/>
+            <div className="fig-body"><i className="fig-chest"/><i className="fig-emblem">✦</i><i className="fig-belt"/></div>
+            <div className="fig-arm arm-left"><i/></div><div className="fig-arm arm-right"><i/></div>
+            <div className="fig-leg leg-left"><i className="fig-boot"/></div><div className="fig-leg leg-right"><i className="fig-boot"/></div>
+          </div>
+          <div className="fig-base"><span>MOTION LAB</span></div>
+        </motion.div>
+        <div className="fig-stage-label"><span>VUE 360°</span><span>MODÈLE CONCEPTUEL</span></div>
+      </div>
+      <div className="figurine-controls">
+        <div className="console-label">01 / FINITION</div>
+        <div className="fig-finishes">{Object.entries(finishes).map(([id,v])=><button key={id} className={finish===id?'active':''} onClick={()=>setFinish(id)}><i style={{'--finish-a':v.a,'--finish-b':v.b}}/><span>{v.label}</span></button>)}</div>
+        <div className="fig-control-rule"/>
+        <div className="console-label">02 / OBSERVATION</div>
+        <button className="fig-spin-toggle" onClick={()=>setSpinning(v=>!v)}><span className={spinning?'fig-pause':'fig-play'}>{spinning?'Ⅱ':'▶'}</span>{spinning?'Mettre en pause':'Relancer la rotation'}</button>
+        <div className="fig-turn-buttons"><button onClick={()=>{setSpinning(false);setTurn(v=>v-90)}}>− 90°</button><button onClick={()=>{setSpinning(false);setTurn(v=>v+90)}}>+ 90°</button></div>
+        <p className="fig-note">La figurine tourne sur elle-même. Change sa finition ou arrête-la pour explorer chaque angle.</p>
+      </div>
+    </div>
+  </section>;
+}
+
 function Demo({ item }) {
   const [liked,setLiked]=useState(false),[enabled,setEnabled]=useState(false),[segment,setSegment]=useState('Création'),[query,setQuery]=useState(''),[menu,setMenu]=useState(false),[done,setDone]=useState(false),[holding,setHolding]=useState(false),[confirmed,setConfirmed]=useState(false),[progress,setProgress]=useState(0);
   const timer=useRef(null);
@@ -86,7 +124,7 @@ function App(){
     <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><Sparkles size={17}/></span><span>MOUVEMENT<span className="brand-light">LAB</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
       <section className="hero"><div className="eyebrow"><span className="pulse-dot"/> EXPÉRIENCES INTERACTIVES</div><h1>Les petits détails.<br/><span className="gradient-text">Grandes émotions.</span></h1><p>Explore les matières, les mouvements, les lumières et les interfaces : ici, chaque détail prend vie.</p><div className="hero-meta"><span><Zap size={14}/> 10 expériences</span><span><Code2 size={14}/> DESIGN INTERACTIF</span><span><MousePointer2 size={14}/> À toi de jouer</span></div></section>
-      <Studio/>
+      <Studio/><Figurine3D/>
       <section className="capability-showcase">
         <div className="capability-heading"><div><div className="section-kicker">NOTRE UNIVERS CRÉATIF / 06 DOMAINES</div><h2>Imagine.<br/><span>Nous lui donnons vie.</span></h2></div><p>Découvre jusqu’où une interface peut aller : matière, lumière, profondeur, rythme et interactions qui répondent à chacun de tes gestes.</p></div>
         <div className="capability-grid">
