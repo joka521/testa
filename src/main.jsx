@@ -19,38 +19,45 @@ const items = [
 const spring = { type:'spring',stiffness:420,damping:26 };
 
 function Studio(){
-  const [stiffness,setStiffness]=useState(320),[damping,setDamping]=useState(18),[scale,setScale]=useState(1.35),[rotation,setRotation]=useState(26),[color,setColor]=useState('blue'),[replayKey,setReplayKey]=useState(0),[copied,setCopied]=useState(false);
-  const colors={blue:['#83a7ff','#526fe0'],mint:['#83e5dc','#168f8b'],pink:['#ff9abd','#d64f8b'],amber:['#ffd18a','#dc8b37']};
-  const code=`const spring = { type: 'spring', stiffness: ${stiffness}, damping: ${damping} };
-
-<motion.div
-  whileHover={{ scale: ${scale}, rotate: ${rotation} }}
-  whileTap={{ scale: 0.94 }}
-  transition={spring}
+  const [preset,setPreset]=useState('nebula'),[power,setPower]=useState(70),[burst,setBurst]=useState(0),[copied,setCopied]=useState(false);
+  const looks={
+    nebula:{name:'NEBULA',a:'#8b7cff',b:'#38d9d0',c:'#f28bd8',desc:'Une nébuleuse vivante, douce et électrique.'},
+    plasma:{name:'PLASMA',a:'#ff7b65',b:'#ffca70',c:'#ff4fa3',desc:'Une énergie chaude qui pulse et se contracte.'},
+    ocean:{name:'ABYSS',a:'#42b8ff',b:'#45f0cf',c:'#557bff',desc:'Des courants lumineux dans une matière liquide.'}
+  };
+  const p=looks[preset];
+  const code=`<motion.div
+  animate={{ rotate: 360, scale: [1, ${(1+power/250).toFixed(2)}, 1] }}
+  transition={{ duration: ${(7-power/20).toFixed(1)}, repeat: Infinity, ease: "easeInOut" }}
+  style={{ borderRadius: "42%", background: "radial-gradient(circle, ${p.a}, ${p.b})" }}
 />`;
-  const replay=()=>setReplayKey(k=>k+1);
-  const copy=async()=>{try{await navigator.clipboard.writeText(code);setCopied(true);setTimeout(()=>setCopied(false),1600)}catch{setCopied(false)}};
-  return <section className="studio">
-    <div className="studio-heading"><div><div className="section-kicker"><SlidersHorizontal size={12}/> INTERACTIVE EDITOR</div><h2>Motion <span>Studio</span></h2><p>Façonne ton animation. Le résultat et le code évoluent en direct.</p></div><span className="studio-live"><i/> LIVE PREVIEW</span></div>
-    <div className="studio-layout">
-      <div className="studio-preview" style={{'--studio-a':colors[color][0],'--studio-b':colors[color][1]}}>
-        <div className="preview-grid"/>
-        <motion.button key={replayKey} className="studio-object" onClick={replay} initial={{scale:1,rotate:0,y:0,borderRadius:'24px'}} animate={{scale:[1,scale,.82,1.12,1],rotate:[0,rotation,-rotation*.7,rotation*.25,0],y:[0,-42,14,-8,0],borderRadius:['24px','42%','18px','34%','24px']}} transition={{type:'spring',stiffness,damping}} whileHover={{scale:1.08}} whileTap={{scale:.88}} aria-label="Rejouer l’animation"><Sparkles size={31}/></motion.button>
-        <span className="preview-hint">CLIQUE POUR REJOUER</span>
+  const copy=async()=>{try{await navigator.clipboard.writeText(code);setCopied(true);setTimeout(()=>setCopied(false),1500)}catch{setCopied(false)}};
+  return <section className="studio studio-v4">
+    <div className="studio-heading"><div><div className="section-kicker"><Sparkles size={12}/> MOTION PLAYGROUND / 01</div><h2>Enter the <span>Motion Lab</span></h2><p>Choisis une matière. Touche la scène. Regarde-la prendre vie.</p></div><span className="studio-live"><i/> REAL-TIME</span></div>
+    <div className="lab-layout">
+      <div className={`lab-scene look-${preset}`} style={{'--orb-a':p.a,'--orb-b':p.b,'--orb-c':p.c,'--power':power/100}}>
+        <div className="lab-stars">{Array.from({length:18},(_,i)=><i key={i} style={{'--i':i}}/>)}</div>
+        <motion.div className="lab-orbit orbit-one" animate={{rotate:360}} transition={{duration:18-power/12,repeat:Infinity,ease:'linear'}}/>
+        <motion.div className="lab-orbit orbit-two" animate={{rotate:-360}} transition={{duration:24-power/10,repeat:Infinity,ease:'linear'}}/>
+        <motion.button key={burst} className="lab-core" onClick={()=>setBurst(v=>v+1)} animate={{scale:[1,1.08+power/500,.92,1],rotate:[0,14,-10,0],borderRadius:['42%','34%','48%','42%']}} transition={{duration:1.1,ease:'easeInOut'}} whileTap={{scale:.82}} aria-label="Déclencher une impulsion">
+          <motion.span className="lab-core-glow" animate={{scale:[.85,1.2,.9],opacity:[.55,.95,.6]}} transition={{duration:2.4-power/100,repeat:Infinity,ease:'easeInOut'}}/>
+          <Sparkles size={30}/>
+        </motion.button>
+        <motion.div className="lab-ripple" key={`r${burst}`} initial={{scale:.25,opacity:.8}} animate={{scale:2.8,opacity:0}} transition={{duration:1.1}}/>
+        <div className="lab-scene-caption"><span>LIVE OBJECT / {p.name}</span><b>Tap to trigger</b></div>
       </div>
-      <div className="studio-controls">
-        <div className="control-row"><label>Stiffness <b>{stiffness}</b></label><input type="range" min="80" max="700" step="10" value={stiffness} onChange={e=>setStiffness(+e.target.value)}/></div>
-        <div className="control-row"><label>Damping <b>{damping}</b></label><input type="range" min="5" max="50" value={damping} onChange={e=>setDamping(+e.target.value)}/></div>
-        <div className="control-row"><label>Scale <b>{scale.toFixed(2)}×</b></label><input type="range" min="1.05" max="1.6" step=".01" value={scale} onChange={e=>setScale(+e.target.value)}/></div>
-        <div className="control-row"><label>Rotation <b>{rotation}°</b></label><input type="range" min="0" max="35" value={rotation} onChange={e=>setRotation(+e.target.value)}/></div>
-        <div className="control-row color-control"><label>Accent</label><div className="swatches">{Object.keys(colors).map(c=><button key={c} className={color===c?'active':''} style={{'--swatch':colors[c][0]}} onClick={()=>setColor(c)} aria-label={c}/>)}</div></div>
-        <button className="reset-control" onClick={()=>{setStiffness(320);setDamping(18);setScale(1.35);setRotation(26);setColor('blue')}}><RotateCcw size={13}/> Réinitialiser</button>
+      <div className="lab-console">
+        <div className="console-label">01 / CHOOSE YOUR MATTER</div>
+        <div className="preset-list">
+          {Object.entries(looks).map(([id,v])=><button key={id} className={preset===id?'active':''} onClick={()=>setPreset(id)}><i style={{'--swatch-a':v.a,'--swatch-b':v.b}}/><span><b>{v.name}</b><small>{v.desc}</small></span><ArrowUpRight size={14}/></button>)}
+        </div>
+        <div className="console-power"><label>ENERGY <b>{power}%</b></label><input type="range" min="15" max="100" value={power} onChange={e=>setPower(+e.target.value)}/><div className="power-scale"><span>CALM</span><span>CHAOS</span></div></div>
+        <button className="lab-reset" onClick={()=>{setPreset('nebula');setPower(70);setBurst(v=>v+1)}}><RotateCcw size={13}/> Reset scene</button>
       </div>
     </div>
-    <div className="code-panel"><div className="code-head"><span><Code2 size={14}/> FRAMER MOTION / JSX</span><button onClick={copy}><Copy size={13}/>{copied?'Copié !':'Copier le code'}</button></div><pre><code>{code}</code></pre></div>
+    <div className="lab-code"><div className="code-head"><span><Code2 size={14}/> GENERATED MOTION / JSX</span><button onClick={copy}><Copy size={13}/>{copied?'Copié !':'Copier le code'}</button></div><pre><code>{code}</code></pre></div>
   </section>;
 }
-
 function Demo({ item }) {
   const [liked,setLiked]=useState(false),[enabled,setEnabled]=useState(false),[segment,setSegment]=useState('Design'),[query,setQuery]=useState(''),[menu,setMenu]=useState(false),[done,setDone]=useState(false),[holding,setHolding]=useState(false),[confirmed,setConfirmed]=useState(false),[progress,setProgress]=useState(0);
   const timer=useRef(null);
