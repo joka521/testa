@@ -72,54 +72,62 @@ function Figurine3D(){
       metal:new THREE.MeshStandardMaterial({color:'#c6d3e6',metalness:.82,roughness:.22}),
       dark:new THREE.MeshStandardMaterial({color:'#202b40',metalness:.55,roughness:.32}),
       glow:new THREE.MeshStandardMaterial({color:'#67e6db',metalness:.45,roughness:.25,emissive:'#145d5a',emissiveIntensity:1.1}),
-      skin:new THREE.MeshStandardMaterial({color:'#a9b8cb',metalness:.22,roughness:.42}),
-      black:new THREE.MeshStandardMaterial({color:'#101827',metalness:.3,roughness:.4})
+      skin:new THREE.MeshStandardMaterial({color:'#bd8269',metalness:0,roughness:.72}),
+      hair:new THREE.MeshStandardMaterial({color:'#171311',metalness:0,roughness:.88}),
+      beard:new THREE.MeshStandardMaterial({color:'#211a18',metalness:0,roughness:.92}),
+      cloth:new THREE.MeshStandardMaterial({color:'#171d2a',metalness:.12,roughness:.82}),
+      black:new THREE.MeshStandardMaterial({color:'#101827',metalness:.18,roughness:.58})
     };
     const sphere=(parent,mat,pos,scale,geo)=>{const m=new THREE.Mesh(geo||new THREE.SphereGeometry(1,32,24),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
     const capsule=(parent,mat,pos,r,len)=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,8,16),mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
-    // Silhouette humanoïde : plaques d’armure profilées, articulations discrètes et proportions plus naturelles.
+    // Figurine personnalisée inspirée des photos : cheveux noirs épais, barbe pleine et tenue streetwear.
     const armor=(parent,mat,pos,size,r=.09)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(size[0],size[1],size[2],5,r),mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
-    const joint=(pos,scale)=>sphere(root,mats.dark,pos,scale);
-    // Bassin et taille
-    armor(root,mats.dark,[0,.99,0],[.62,.38,.38],.1);
-    armor(root,mats.metal,[0,1.12,.025],[.54,.28,.39],.09);
-    armor(root,mats.black,[0,.77,0],[.48,.28,.34],.08);
-    // Torse : plastron large, épaules dessinées et panneaux superposés
-    armor(root,mats.dark,[0,1.48,0],[.91,.76,.43],.14);
-    armor(root,mats.metal,[0,1.53,.075],[.82,.62,.43],.13);
-    armor(root,mats.dark,[0,1.29,.29],[.57,.22,.12],.045);
-    armor(root,mats.glow,[0,1.58,.305],[.22,.25,.045],.055);
-    armor(root,mats.black,[0,1.84,.22],[.48,.12,.12],.035);
-    // Cou et casque à visière, plus proche d’une figurine articulée
-    capsule(root,mats.dark,[0,1.98,0],.14,.16);
-    armor(root,mats.metal,[0,2.34,0],[.57,.62,.49],.16);
-    armor(root,mats.dark,[0,2.59,-.015],[.59,.23,.5],.09);
-    armor(root,mats.black,[0,2.34,.235],[.47,.22,.075],.055);
-    armor(root,mats.glow,[0,2.35,.28],[.34,.075,.035],.025);
-    sphere(root,mats.glow,[-.19,2.35,.29],[.025,.025,.018]);
-    sphere(root,mats.glow,[.19,2.35,.29],[.025,.025,.018]);
-    // Épaules, bras segmentés, coudes et gantelets
+    armor(root,mats.black,[0,1.02,0],[.57,.48,.4],.15);
+    armor(root,mats.cloth,[0,1.48,0],[.94,.83,.49],.2);
+    armor(root,mats.cloth,[0,1.77,-.015],[.52,.25,.43],.12);
+    armor(root,mats.black,[0,1.16,.255],[.42,.3,.045],.07);
+    sphere(root,mats.black,[0,1.88,-.16],[.34,.34,.2]);
     for(const s of [-1,1]){
-      armor(root,mats.metal,[s*.55,1.76,0],[.38,.34,.43],.12).rotation.z=s*-.12;
-      armor(root,mats.dark,[s*.62,1.42,0],[.27,.48,.3],.09).rotation.z=s*-.07;
-      joint([s*.65,1.14,0],[.16,.16,.16]);
-      armor(root,mats.metal,[s*.68,.91,.015],[.29,.43,.31],.09).rotation.z=s*.045;
-      armor(root,mats.dark,[s*.69,.65,.025],[.28,.19,.3],.065);
-      armor(root,mats.black,[s*.69,.48,.055],[.23,.22,.25],.07);
-      // Cuisses et tibias séparés par des genouillères
-      armor(root,mats.dark,[s*.235,.47,0],[.34,.58,.36],.11);
-      armor(root,mats.metal,[s*.235,.49,.19],[.29,.32,.09],.045);
-      armor(root,mats.dark,[s*.235,.105,.015],[.29,.48,.32],.09);
-      armor(root,mats.metal,[s*.235,.13,.18],[.25,.25,.075],.04);
-      armor(root,mats.black,[s*.235,-.12,.12],[.39,.22,.52],.075);
+      capsule(root,mats.cloth,[s*.12,1.28,.275],.012,.22);
+      sphere(root,mats.black,[s*.12,1.16,.28],[.025,.035,.025]);
     }
-    // Détails d’assemblage, plaques latérales et ceinture technique
-    armor(root,mats.glow,[0,1.04,.235],[.28,.055,.035],.018);
     for(const s of [-1,1]){
-      armor(root,mats.black,[s*.39,1.5,.265],[.12,.35,.08],.025);
-      sphere(root,mats.glow,[s*.4,1.51,.315],[.025,.09,.018]);
+      capsule(root,mats.cloth,[s*.56,1.43,0],.17,.48).rotation.z=s*-.18;
+      sphere(root,mats.cloth,[s*.64,1.12,.015],[.17,.2,.17]);
+      capsule(root,mats.skin,[s*.65,.94,.015],.105,.18);
+      sphere(root,mats.skin,[s*.65,.78,.035],[.105,.13,.075]);
+      capsule(root,mats.black,[s*.19,.39,0],.17,.57);
+      armor(root,mats.black,[s*.19,.09,.04],[.32,.19,.46],.07);
+      armor(root,mats.dark,[s*.19,-.015,.09],[.34,.08,.49],.035);
     }
-    const belt=new THREE.Mesh(new THREE.TorusGeometry(.34,.025,8,48),mats.glow);belt.position.set(0,.94,0);belt.rotation.x=Math.PI/2;root.add(belt);
+    capsule(root,mats.skin,[0,1.94,0],.14,.18);
+    sphere(root,mats.skin,[0,2.31,.005],[.39,.49,.34]);
+    for(const s of [-1,1])sphere(root,mats.skin,[s*.385,2.31,0],[.075,.13,.085]);
+    // Coiffure noire épaisse, volume relevé et côtés courts.
+    sphere(root,mats.hair,[0,2.66,-.015],[.405,.245,.36]);
+    sphere(root,mats.hair,[0,2.77,-.015],[.34,.18,.32]);
+    for(let i=0;i<13;i++){
+      const x=-.34+(i%7)*.113,y=2.69+Math.sin(i*1.7)*.075;
+      sphere(root,mats.hair,[x,y,.015],[.085,.11,.09]);
+    }
+    for(const s of [-1,1]){
+      sphere(root,mats.hair,[s*.34,2.48,-.005],[.095,.22,.29]);
+      const brow=capsule(root,mats.beard,[s*.145,2.39,.304],.027,.16);brow.rotation.z=s*-.12;
+      sphere(root,mats.black,[s*.145,2.32,.319],[.055,.035,.022]);
+      sphere(root,mats.hair,[s*.145,2.32,.34],[.022,.025,.012]);
+      sphere(root,mats.skin,[s*.255,2.13,.205],[.15,.22,.19]);
+      sphere(root,mats.beard,[s*.13,2.16,.325],[.14,.085,.075]);
+      sphere(root,mats.beard,[s*.18,1.99,.27],[.15,.16,.13]);
+    }
+    sphere(root,mats.skin,[0,2.25,.34],[.065,.105,.09]);
+    sphere(root,mats.skin,[-.035,2.205,.39],[.035,.025,.035]);
+    sphere(root,mats.skin,[.035,2.205,.39],[.035,.025,.035]);
+    // Barbe dense et moustache, dessinant la mâchoire et le menton.
+    sphere(root,mats.beard,[0,2.02,.16],[.355,.285,.255]);
+    sphere(root,mats.beard,[0,2.12,.326],[.105,.035,.035]);
+    sphere(root,mats.beard,[0,1.91,.22],[.245,.15,.19]);
+    sphere(root,mats.black,[0,2.105,.367],[.075,.014,.012]);
+    sphere(root,mats.dark,[0,1.48,.253],[.075,.075,.025]);
     // Display plinth and ground
     const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.8,.88,.18,64),mats.dark);plinth.position.y=-.04;plinth.castShadow=true;plinth.receiveShadow=true;scene.add(plinth);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(.79,.018,8,80),mats.glow);ring.rotation.x=Math.PI/2;ring.position.y=.055;scene.add(ring);
