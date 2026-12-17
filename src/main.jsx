@@ -286,7 +286,7 @@ function App(){
   const chaosTimer=useRef(null);
   const triggerChaos=()=>{setChaos(false);window.clearTimeout(chaosTimer.current);requestAnimationFrame(()=>setChaos(true));chaosTimer.current=window.setTimeout(()=>setChaos(false),1850)};
   useEffect(()=>()=>window.clearTimeout(chaosTimer.current),[]);
-  useEffect(()=>{const timer=window.setTimeout(()=>setIntroTear(false),1450);return()=>window.clearTimeout(timer)},[]);
+  useEffect(()=>{const timer=window.setTimeout(()=>setIntroTear(false),2350);return()=>window.clearTimeout(timer)},[]);
   const reduced=useReducedMotion(),groups=['Tout',...new Set(items.map(i=>i.group))];
   const visible=items.filter(i=>(filter==='Tout'||i.group===filter)&&(i.title+i.desc+i.group).toLowerCase().includes(search.toLowerCase()));
   return <div className={(dark?'app dark':'app light')+(chaos?' chaos-burst':'')}>
