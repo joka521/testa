@@ -19,7 +19,7 @@ const items = [
 const spring = { type:'spring',stiffness:420,damping:26 };
 
 function Studio(){
-  const [stiffness,setStiffness]=useState(320),[damping,setDamping]=useState(18),[scale,setScale]=useState(1.18),[rotation,setRotation]=useState(12),[color,setColor]=useState('blue'),[playing,setPlaying]=useState(false),[copied,setCopied]=useState(false);
+  const [stiffness,setStiffness]=useState(320),[damping,setDamping]=useState(18),[scale,setScale]=useState(1.35),[rotation,setRotation]=useState(26),[color,setColor]=useState('blue'),[replayKey,setReplayKey]=useState(0),[copied,setCopied]=useState(false);
   const colors={blue:['#83a7ff','#526fe0'],mint:['#83e5dc','#168f8b'],pink:['#ff9abd','#d64f8b'],amber:['#ffd18a','#dc8b37']};
   const code=`const spring = { type: 'spring', stiffness: ${stiffness}, damping: ${damping} };
 
@@ -28,23 +28,23 @@ function Studio(){
   whileTap={{ scale: 0.94 }}
   transition={spring}
 />`;
-  const replay=()=>{setPlaying(false);requestAnimationFrame(()=>setPlaying(true))};
+  const replay=()=>setReplayKey(k=>k+1);
   const copy=async()=>{try{await navigator.clipboard.writeText(code);setCopied(true);setTimeout(()=>setCopied(false),1600)}catch{setCopied(false)}};
   return <section className="studio">
     <div className="studio-heading"><div><div className="section-kicker"><SlidersHorizontal size={12}/> INTERACTIVE EDITOR</div><h2>Motion <span>Studio</span></h2><p>Façonne ton animation. Le résultat et le code évoluent en direct.</p></div><span className="studio-live"><i/> LIVE PREVIEW</span></div>
     <div className="studio-layout">
       <div className="studio-preview" style={{'--studio-a':colors[color][0],'--studio-b':colors[color][1]}}>
         <div className="preview-grid"/>
-        <motion.button key={playing?'replay':'idle'} className="studio-object" onClick={replay} animate={playing?{scale:[1,scale,.94,1],rotate:[0,rotation,-rotation/2,0],borderRadius:['24px','42%','24px']}:{scale:1,rotate:0,borderRadius:24}} transition={{type:'spring',stiffness,damping,duration:1.15}} whileHover={{scale:scale*.96}} whileTap={{scale:.9}} aria-label="Rejouer l’animation"><Sparkles size={31}/></motion.button>
+        <motion.button key={replayKey} className="studio-object" onClick={replay} initial={{scale:1,rotate:0,y:0,borderRadius:'24px'}} animate={{scale:[1,scale,.82,1.12,1],rotate:[0,rotation,-rotation*.7,rotation*.25,0],y:[0,-42,14,-8,0],borderRadius:['24px','42%','18px','34%','24px']}} transition={{type:'spring',stiffness,damping}} whileHover={{scale:1.08}} whileTap={{scale:.88}} aria-label="Rejouer l’animation"><Sparkles size={31}/></motion.button>
         <span className="preview-hint">CLIQUE POUR REJOUER</span>
       </div>
       <div className="studio-controls">
         <div className="control-row"><label>Stiffness <b>{stiffness}</b></label><input type="range" min="80" max="700" step="10" value={stiffness} onChange={e=>setStiffness(+e.target.value)}/></div>
         <div className="control-row"><label>Damping <b>{damping}</b></label><input type="range" min="5" max="50" value={damping} onChange={e=>setDamping(+e.target.value)}/></div>
-        <div className="control-row"><label>Scale <b>{scale.toFixed(2)}×</b></label><input type="range" min="1.02" max="1.5" step=".01" value={scale} onChange={e=>setScale(+e.target.value)}/></div>
+        <div className="control-row"><label>Scale <b>{scale.toFixed(2)}×</b></label><input type="range" min="1.05" max="1.6" step=".01" value={scale} onChange={e=>setScale(+e.target.value)}/></div>
         <div className="control-row"><label>Rotation <b>{rotation}°</b></label><input type="range" min="0" max="35" value={rotation} onChange={e=>setRotation(+e.target.value)}/></div>
         <div className="control-row color-control"><label>Accent</label><div className="swatches">{Object.keys(colors).map(c=><button key={c} className={color===c?'active':''} style={{'--swatch':colors[c][0]}} onClick={()=>setColor(c)} aria-label={c}/>)}</div></div>
-        <button className="reset-control" onClick={()=>{setStiffness(320);setDamping(18);setScale(1.18);setRotation(12);setColor('blue')}}><RotateCcw size={13}/> Réinitialiser</button>
+        <button className="reset-control" onClick={()=>{setStiffness(320);setDamping(18);setScale(1.35);setRotation(26);setColor('blue')}}><RotateCcw size={13}/> Réinitialiser</button>
       </div>
     </div>
     <div className="code-panel"><div className="code-head"><span><Code2 size={14}/> FRAMER MOTION / JSX</span><button onClick={copy}><Copy size={13}/>{copied?'Copié !':'Copier le code'}</button></div><pre><code>{code}</code></pre></div>
