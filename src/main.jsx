@@ -1,33 +1,33 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Check, Code2, Copy, Heart, Layers3, Menu, Moon, MousePointer2, Search, SlidersHorizontal, Sparkles, Sun, X, Zap, RotateCcw } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Check, Code2, Copy, Heart, Layers3, Menu, Moon, MousePointeur2, Search, SlidersHorizontal, Sparkles, Sun, X, Zap, RotateCcw } from 'lucide-react';
 import './styles.css';
 
 const items = [
-  { id:'heart',n:'01',title:'Liquid heart',group:'Feedback',desc:'Un retour émotionnel, instantané et organique.' },
-  { id:'toggle',n:'02',title:'Squash & stretch',group:'Physics',desc:'Une sensation de matière dans un simple switch.' },
-  { id:'segments',n:'03',title:'Segmented control',group:'Navigation',desc:'Changer de contexte sans perdre le fil.' },
-  { id:'search',n:'04',title:'Expanding search',group:'Input',desc:'Un champ qui respire quand on en a besoin.' },
-  { id:'menu',n:'05',title:'Transform-origin menu',group:'Navigation',desc:'Un menu qui naît depuis son point d’ancrage.' },
-  { id:'skeleton',n:'06',title:'Skeleton loader',group:'Loading',desc:'Rendre l’attente plus lisible et plus douce.' },
-  { id:'morph',n:'07',title:'Morphing button',group:'Feedback',desc:'Le bouton devient lui-même la confirmation.' },
-  { id:'hold',n:'08',title:'Hold to confirm',group:'Input',desc:'Un geste volontaire pour une action sensible.' },
-  { id:'magnetic',n:'09',title:'Magnetic button',group:'Pointer',desc:'Une attraction subtile vers le curseur.' },
-  { id:'tilt',n:'10',title:'Velocity tilt',group:'3D',desc:'Une carte qui réagit à la direction du mouvement.' },
+  { id:'heart',n:'01',title:'Cœur liquide',group:'Retour visuel',desc:'Un retour émotionnel, instantané et organique.' },
+  { id:'toggle',n:'02',title:'Écrasement et rebond',group:'Physique',desc:'Une sensation de matière dans un simple switch.' },
+  { id:'segments',n:'03',title:'Sélecteur à onglets',group:'Navigation',desc:'Changer de contexte sans perdre le fil.' },
+  { id:'search',n:'04',title:'Recherche extensible',group:'Saisie',desc:'Un champ qui respire quand on en a besoin.' },
+  { id:'menu',n:'05',title:'Menu animé',group:'Navigation',desc:'Un menu qui naît depuis son point d’ancrage.' },
+  { id:'skeleton',n:'06',title:'Chargement fantôme',group:'Chargement',desc:'Rendre l’attente plus lisible et plus douce.' },
+  { id:'morph',n:'07',title:'Bouton métamorphe',group:'Retour visuel',desc:'Le bouton devient lui-même la confirmation.' },
+  { id:'hold',n:'08',title:'Maintenir pour valider',group:'Saisie',desc:'Un geste volontaire pour une action sensible.' },
+  { id:'magnetic',n:'09',title:'Bouton magnétique',group:'Pointeur',desc:'Une attraction subtile vers le curseur.' },
+  { id:'tilt',n:'10',title:'Inclinaison 3D',group:'3D',desc:'Une carte qui réagit à la direction du mouvement.' },
 ];
 const spring = { type:'spring',stiffness:420,damping:26 };
 
 function Studio(){
   const [preset,setPreset]=useState('nebula'),[power,setPower]=useState(70),[burst,setBurst]=useState(0);
   const looks={
-    nebula:{name:'NEBULA',a:'#8b7cff',b:'#38d9d0',c:'#f28bd8',desc:'Une nébuleuse vivante, douce et électrique.'},
+    nebula:{name:'NÉBULEUSE',a:'#8b7cff',b:'#38d9d0',c:'#f28bd8',desc:'Une nébuleuse vivante, douce et électrique.'},
     plasma:{name:'PLASMA',a:'#ff7b65',b:'#ffca70',c:'#ff4fa3',desc:'Une énergie chaude qui pulse et se contracte.'},
-    ocean:{name:'ABYSS',a:'#42b8ff',b:'#45f0cf',c:'#557bff',desc:'Des courants lumineux dans une matière liquide.'}
+    ocean:{name:'ABYSSE',a:'#42b8ff',b:'#45f0cf',c:'#557bff',desc:'Des courants lumineux dans une matière liquide.'}
   };
   const p=looks[preset];
   return <section className="studio studio-v4">
-    <div className="studio-heading"><div><div className="section-kicker"><Sparkles size={12}/> MOTION PLAYGROUND / 01</div><h2>Enter the <span>Motion Lab</span></h2><p>Choisis une matière. Touche la scène. Regarde-la prendre vie.</p></div><span className="studio-live"><i/> REAL-TIME</span></div>
+    <div className="studio-heading"><div><div className="section-kicker"><Sparkles size={12}/> ATELIER DU MOUVEMENT / 01</div><h2>Entre dans le <span>laboratoire du mouvement</span></h2><p>Choisis une matière. Touche la scène. Regarde-la prendre vie.</p></div><span className="studio-live"><i/> EN DIRECT</span></div>
     <div className="lab-layout">
       <div className={`lab-scene look-${preset}`} style={{'--orb-a':p.a,'--orb-b':p.b,'--orb-c':p.c,'--power':power/100}}>
         <div className="lab-stars">{Array.from({length:18},(_,i)=><i key={i} style={{'--i':i}}/>)}</div>
@@ -38,15 +38,15 @@ function Studio(){
           <Sparkles size={30}/>
         </motion.button>
         <motion.div className="lab-ripple" key={`r${burst}`} initial={{scale:.25,opacity:.8}} animate={{scale:2.8,opacity:0}} transition={{duration:1.1}}/>
-        <div className="lab-scene-caption"><span>LIVE OBJECT / {p.name}</span><b>Tap to trigger</b></div>
+        <div className="lab-scene-caption"><span>OBJET VIVANT / {p.name}</span><b>Toucher pour déclencher</b></div>
       </div>
       <div className="lab-console">
-        <div className="console-label">01 / CHOOSE YOUR MATTER</div>
+        <div className="console-label">01 / CHOISIS TA MATIÈRE</div>
         <div className="preset-list">
           {Object.entries(looks).map(([id,v])=><button key={id} className={preset===id?'active':''} onClick={()=>setPreset(id)}><i style={{'--swatch-a':v.a,'--swatch-b':v.b}}/><span><b>{v.name}</b><small>{v.desc}</small></span><ArrowUpRight size={14}/></button>)}
         </div>
-        <div className="console-power"><label>ENERGY <b>{power}%</b></label><input type="range" min="15" max="100" value={power} onChange={e=>setPower(+e.target.value)}/><div className="power-scale"><span>CALM</span><span>CHAOS</span></div></div>
-        <button className="lab-reset" onClick={()=>{setPreset('nebula');setPower(70);setBurst(v=>v+1)}}><RotateCcw size={13}/> Reset scene</button>
+        <div className="console-power"><label>ÉNERGIE <b>{power}%</b></label><input type="range" min="15" max="100" value={power} onChange={e=>setPower(+e.target.value)}/><div className="power-scale"><span>CALME</span><span>INTENSITÉ</span></div></div>
+        <button className="lab-reset" onClick={()=>{setPreset('nebula');setPower(70);setBurst(v=>v+1)}}><RotateCcw size={13}/> Réinitialiser la scène</button>
       </div>
     </div>
   </section>;
@@ -66,14 +66,14 @@ function Demo({ item }) {
   return <div className="demo-stage">
     {item.id==='heart'&&<motion.button className="heart-button" aria-label="Aimer" onClick={()=>setLiked(!liked)} whileTap={{scale:.72}} animate={liked?{scale:[1,1.38,.92,1.08,1],rotate:[0,-9,8,0]}:{scale:1}} transition={{duration:.55}}><Heart size={54} fill={liked?'currentColor':'none'} strokeWidth={1.5}/></motion.button>}
     {item.id==='toggle'&&<div className="inline-demo"><motion.button className={'switch '+(enabled?'on':'')} role="switch" aria-checked={enabled} onClick={()=>setEnabled(!enabled)} whileTap={{scaleX:1.12,scaleY:.88}} transition={spring}><motion.span layout transition={spring}/></motion.button><span className="demo-state">{enabled?'Activé':'Désactivé'}</span></div>}
-    {item.id==='segments'&&<div className="segment-demo"><div className="segments">{['Design','Code','Preview'].map(s=><button key={s} onClick={()=>setSegment(s)} className={segment===s?'selected':''}>{segment===s&&<motion.i layoutId="segment-pill"/>}{s}</button>)}</div><span className="demo-state">Mode {segment} sélectionné</span></div>}
+    {item.id==='segments'&&<div className="segment-demo"><div className="segments">{['Création','Code','Aperçu'].map(s=><button key={s} onClick={()=>setSegment(s)} className={segment===s?'selected':''}>{segment===s&&<motion.i layoutId="segment-pill"/>}{s}</button>)}</div><span className="demo-state">Mode {segment} sélectionné</span></div>}
     {item.id==='search'&&<motion.label className="search-demo" animate={{width:query?'100%':'88%'}}><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Rechercher quelque chose…"/>{query&&<button onClick={()=>setQuery('')} aria-label="Effacer"><X size={15}/></button>}</motion.label>}
     {item.id==='menu'&&<div className="menu-demo"><motion.button className="menu-trigger" onClick={()=>setMenu(!menu)} animate={{rotate:menu?90:0}} aria-label="Ouvrir le menu">{menu?<X/>:<Menu/>}</motion.button><AnimatePresence>{menu&&<motion.div className="menu-sheet" initial={{opacity:0,scale:.82,y:-8}} animate={{opacity:1,scale:1,y:0}} exit={{opacity:0,scale:.9,y:-5}} transition={spring}><button>✦ Découvrir</button><button>◈ Favoris</button><button>⚙ Paramètres</button></motion.div>}</AnimatePresence></div>}
     {item.id==='skeleton'&&<div className="skeleton-demo"><div className="sk-row"><div className="sk-avatar"/><div className="sk-copy"><i/><i/></div></div><i/><i className="short"/><i className="medium"/></div>}
     {item.id==='morph'&&<motion.button className={'morph-button '+(done?'success':'')} onClick={()=>setDone(!done)} layout transition={spring}>{done?<Check size={23}/>:<>Valider la demande <ArrowUpRight size={15}/></>}</motion.button>}
-    {item.id==='hold'&&<button className={'hold-button '+(confirmed?'confirmed':'')} onPointerDown={startHold} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold} onContextMenu={e=>e.preventDefault()}><motion.i animate={{width:progress+'%'}}/><span>{confirmed?<><Check size={15}/> Confirmation réussie</>:holding?'Continue…':'Maintenir pour confirmer'}</span></button>}
-    {item.id==='magnetic'&&<motion.button className="magnetic-button" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left)/r.width-.5);y.set((e.clientY-r.top)/r.height-.5)}} onPointerLeave={pointerLeave} style={{x:magneticX,y:magneticY}}>Viens par ici <ArrowUpRight size={16}/></motion.button>}
-    {item.id==='tilt'&&<motion.div className="tilt-card" onPointerMove={pointerMove} onPointerLeave={pointerLeave} style={{rotateX,rotateY,transformPerspective:650}}><div className="tilt-orb"/><div className="tilt-content"><span>INTERACTIVE OBJECT</span><b>Move with intent.</b><small>3D TILT · LIVE</small></div></motion.div>}
+    {item.id==='hold'&&<button className={'hold-button '+(confirmed?'confirmed':'')} onPointeurDown={startHold} onPointeurUp={stopHold} onPointeurLeave={stopHold} onPointeurCancel={stopHold} onContextMenu={e=>e.preventDefault()}><motion.i animate={{width:progress+'%'}}/><span>{confirmed?<><Check size={15}/> Confirmation réussie</>:holding?'Continue…':'Maintenir pour confirmer'}</span></button>}
+    {item.id==='magnetic'&&<motion.button className="magnetic-button" onPointeurMove={e=>{const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left)/r.width-.5);y.set((e.clientY-r.top)/r.height-.5)}} onPointeurLeave={pointerLeave} style={{x:magneticX,y:magneticY}}>Viens par ici <ArrowUpRight size={16}/></motion.button>}
+    {item.id==='tilt'&&<motion.div className="tilt-card" onPointeurMove={pointerMove} onPointeurLeave={pointerLeave} style={{rotateX,rotateY,transformPerspective:650}}><div className="tilt-orb"/><div className="tilt-content"><span>OBJET INTERACTIF</span><b>Bouge pour explorer.</b><small>INCLINAISON 3D · EN DIRECT</small></div></motion.div>}
   </div>;
 }
 
@@ -83,27 +83,27 @@ function App(){
   const visible=items.filter(i=>(filter==='Tout'||i.group===filter)&&(i.title+i.desc+i.group).toLowerCase().includes(search.toLowerCase()));
   return <div className={dark?'app dark':'app light'}>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
-    <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><Sparkles size={17}/></span><span>MOTION<span className="brand-light">LAB</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Playground</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
+    <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><Sparkles size={17}/></span><span>MOTION<span className="brand-light">LAB</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
-      <section className="hero"><div className="eyebrow"><span className="pulse-dot"/> MICRO-INTERACTIONS PLAYGROUND</div><h1>Small details.<br/><span className="gradient-text">Big feelings.</span></h1><p>Une vitrine d’expériences interactives. Explore les matières, les mouvements, les lumières et les interfaces — tout est vivant.</p><div className="hero-meta"><span><Zap size={14}/> 10 expériences</span><span><Code2 size={14}/> INTERACTIVE DESIGN</span><span><MousePointer2 size={14}/> À toi de jouer</span></div></section>
+      <section className="hero"><div className="eyebrow"><span className="pulse-dot"/> EXPÉRIENCES INTERACTIVES</div><h1>Les petits détails.<br/><span className="gradient-text">Grandes émotions.</span></h1><p>Une vitrine d’expériences interactives. Explore les matières, les mouvements, les lumières et les interfaces — tout est vivant.</p><div className="hero-meta"><span><Zap size={14}/> 10 expériences</span><span><Code2 size={14}/> DESIGN INTERACTIF</span><span><MousePointeur2 size={14}/> À toi de jouer</span></div></section>
       <Studio/>
       <section className="capability-showcase">
-        <div className="capability-heading"><div><div className="section-kicker">OUR CREATIVE UNIVERSE / 06 DOMAINS</div><h2>Imagine it.<br/><span>We make it move.</span></h2></div><p>Une vitrine de ce qu’une interface peut devenir : matière, lumière, profondeur, rythme et interactions qui répondent vraiment au geste.</p></div>
+        <div className="capability-heading"><div><div className="section-kicker">NOTRE UNIVERS CRÉATIF / 06 DOMAINES</div><h2>Imagine.<br/><span>Nous lui donnons vie.</span></h2></div><p>Une vitrine de ce qu’une interface peut devenir : matière, lumière, profondeur, rythme et interactions qui répondent vraiment au geste.</p></div>
         <div className="capability-grid">
-          <article className="capability-card cap-fluid"><div className="cap-visual"><i/><b/><span/></div><small>01 / GENERATIVE MATTER</small><h3>Fluid & organic</h3><p>Des formes qui respirent, se déforment et réagissent.</p></article>
-          <article className="capability-card cap-depth"><div className="cap-visual"><i/><b>3D</b><span/></div><small>02 / SPATIAL DESIGN</small><h3>Depth & dimension</h3><p>Perspective, volume, parallaxe et objets vivants.</p></article>
-          <article className="capability-card cap-light"><div className="cap-visual"><i/><b/><span/></div><small>03 / LIGHT & ATMOSPHERE</small><h3>Light experiments</h3><p>Reflets, halos, transparence et matières lumineuses.</p></article>
-          <article className="capability-card cap-physics"><div className="cap-visual"><i/><b/><span/></div><small>04 / PHYSICS ENGINE</small><h3>Motion & physics</h3><p>Inertie, ressorts, rebonds et gestes naturels.</p></article>
-          <article className="capability-card cap-type"><div className="cap-visual"><b>TYPE</b><i/></div><small>05 / KINETIC TYPE</small><h3>Living typography</h3><p>Des mots qui deviennent une expérience visuelle.</p></article>
-          <article className="capability-card cap-interface"><div className="cap-visual"><i/><b/><span/></div><small>06 / INTERACTION DESIGN</small><h3>Interfaces with soul</h3><p>Des composants précis, tactiles et mémorables.</p></article>
+          <article className="capability-card cap-fluid"><div className="cap-visual"><i/><b/><span/></div><small>01 / MATIÈRE EN MOUVEMENT</small><h3>Fluidité et formes organiques</h3><p>Des formes qui respirent, se déforment et réagissent.</p></article>
+          <article className="capability-card cap-depth"><div className="cap-visual"><i/><b>3D</b><span/></div><small>02 / DESIGN SPATIAL</small><h3>Profondeur et dimension</h3><p>Perspective, volume, parallaxe et objets vivants.</p></article>
+          <article className="capability-card cap-light"><div className="cap-visual"><i/><b/><span/></div><small>03 / LUMIÈRE ET ATMOSPHÈRE</small><h3>Jeux de lumière</h3><p>Reflets, halos, transparence et matières lumineuses.</p></article>
+          <article className="capability-card cap-physics"><div className="cap-visual"><i/><b/><span/></div><small>04 / MOTEUR PHYSIQUE</small><h3>Mouvement et physique</h3><p>Inertie, ressorts, rebonds et gestes naturels.</p></article>
+          <article className="capability-card cap-type"><div className="cap-visual"><b>TYPE</b><i/></div><small>05 / TYPOGRAPHIE CINÉTIQUE</small><h3>Typographie vivante</h3><p>Des mots qui deviennent une expérience visuelle.</p></article>
+          <article className="capability-card cap-interface"><div className="cap-visual"><i/><b/><span/></div><small>06 / DESIGN D’INTERACTION</small><h3>Des interfaces vivantes</h3><p>Des composants précis, tactiles et mémorables.</p></article>
         </div>
       </section>
-      <section className="library"><div className="library-head"><div><div className="section-kicker">THE PLAYGROUND</div><h2>Explore les interactions <span>({visible.length.toString().padStart(2,'0')})</span></h2></div><label className="filter-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Filtrer les démos…"/>{search&&<button onClick={()=>setSearch('')}><X size={13}/></button>}</label></div>
+      <section className="library"><div className="library-head"><div><div className="section-kicker">LES EXPÉRIENCES</div><h2>Explorer les interactions <span>({visible.length.toString().padStart(2,'0')})</span></h2></div><label className="filter-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Filtrer les expériences…"/>{search&&<button onClick={()=>setSearch('')}><X size={13}/></button>}</label></div>
       <div className="filters">{groups.map(g=><button key={g} className={filter===g?'chosen':''} onClick={()=>setFilter(g)}>{g}</button>)}</div>
       <motion.div layout className="demo-grid">{visible.map(item=><motion.article layout key={item.id} className="demo-card" initial={reduced?false:{opacity:0,y:15}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:.96}} transition={{duration:.25}}><div className="card-top"><span className="card-number">{item.n} / {item.group.toUpperCase()}</span><ArrowDownRight size={16} className="card-arrow"/></div><div className="card-title"><h3>{item.title}</h3><p>{item.desc}</p></div><Demo item={item}/></motion.article>)}</motion.div>
       {visible.length===0&&<div className="empty">Aucune interaction trouvée. Essaie un autre terme.</div>}</section>
-    </motion.div>:<motion.section key="principles" className="principles-page" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.28}}><div className="eyebrow"><span className="pulse-dot"/> DESIGN NOTES</div><h1>Motion with<br/><span className="gradient-text">a purpose.</span></h1><p className="principles-intro">Une bonne animation n’est pas là pour décorer. Elle explique, rassure et donne du rythme.</p><div className="principle-grid">{[{n:'01',t:'Feedback',d:'Chaque action mérite une réponse visible. L’interface confirme que le geste a été compris.'},{n:'02',t:'Continuity',d:'Les transitions préservent le contexte et aident à comprendre où l’on va.'},{n:'03',t:'Personality',d:'Un peu de rebond, une courbe bien choisie : la marque prend vie sans ralentir.'},{n:'04',t:'Accessibility',d:'Respecter prefers-reduced-motion et ne jamais faire dépendre une action de l’animation.'}].map(p=><article className="principle-card" key={p.n}><span>{p.n}</span><h3>{p.t}</h3><p>{p.d}</p></article>)}</div><button className="back-button" onClick={()=>setPage('playground')}>Retour au playground <ArrowUpRight size={16}/></button></motion.section>}</AnimatePresence></main>
-    <footer className="footer"><span><Layers3 size={14}/> BUILT FOR CURIOSITY</span><span>DESIGNED & CODED WITH <Heart size={12} fill="currentColor"/></span><span>JOKA521 / TESTA</span></footer>
+    </motion.div>:<motion.section key="principles" className="principles-page" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.28}}><div className="eyebrow"><span className="pulse-dot"/> NOTES DE DESIGN</div><h1>Le mouvement<br/><span className="gradient-text">a du sens.</span></h1><p className="principles-intro">Une bonne animation n’est pas là pour décorer. Elle explique, rassure et donne du rythme.</p><div className="principle-grid">{[{n:'01',t:'Retour visuel',d:'Chaque action mérite une réponse visible. L’interface confirme que le geste a été compris.'},{n:'02',t:'Continuité',d:'Les transitions préservent le contexte et aident à comprendre où l’on va.'},{n:'03',t:'Personnalité',d:'Un peu de rebond, une courbe bien choisie : la marque prend vie sans ralentir.'},{n:'04',t:'Accessibilité',d:'Respecter prefers-reduced-motion et ne jamais faire dépendre une action de l’animation.'}].map(p=><article className="principle-card" key={p.n}><span>{p.n}</span><h3>{p.t}</h3><p>{p.d}</p></article>)}</div><button className="back-button" onClick={()=>setPage('playground')}>Retour au laboratoire <ArrowUpRight size={16}/></button></motion.section>}</AnimatePresence></main>
+    <footer className="footer"><span><Layers3 size={14}/> CRÉÉ PAR CURIOSITÉ</span><span>IMAGINÉ AVEC <Heart size={12} fill="currentColor"/></span><span>JOKA521 / TESTA</span></footer>
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
