@@ -282,7 +282,7 @@ function Demo({ item }) {
 }
 
 function App(){
-  const [dark,setDark]=useState(true),[page,setPage]=useState('playground'),[filter,setFilter]=useState('Tout'),[search,setSearch]=useState(''),[titleBurst,setTitleBurst]=useState(0),[chaos,setChaos]=useState(false);
+  const [dark,setDark]=useState(true),[page,setPage]=useState('playground'),[filter,setFilter]=useState('Tout'),[search,setSearch]=useState(''),[titleBurst,setTitleBurst]=useState(1),[chaos,setChaos]=useState(false);
   const chaosTimer=useRef(null);
   const triggerChaos=()=>{setChaos(false);window.clearTimeout(chaosTimer.current);requestAnimationFrame(()=>setChaos(true));chaosTimer.current=window.setTimeout(()=>setChaos(false),1850)};
   useEffect(()=>()=>window.clearTimeout(chaosTimer.current),[]);
@@ -295,7 +295,7 @@ function App(){
       <section className="hero hero-signature">
         <div className="hero-copy">
           <div className="eyebrow"><span className="pulse-dot"/> COIN DE TEST / OUVERT TARD</div>
-          <h1>Je bidouille.<br/><motion.span key={titleBurst} className="gradient-text title-explosion" initial={titleBurst?{opacity:0}:false} animate={{opacity:1}}><span className="title-word">{'Ça bouge.'.split('').map((letter,i)=><motion.span className="title-letter" key={`${titleBurst}-${i}`} initial={titleBurst?{x:(i%2?1:-1)*(34+i*5),y:(i%3-1)*42,rotate:(i%2?1:-1)*(25+i*4),scale:.35,opacity:0}:false} animate={{x:0,y:0,rotate:0,scale:1,opacity:1}} transition={{type:'spring',stiffness:260,damping:13,delay:i*.035}}>{letter===' '?'\u00a0':letter}</motion.span>)}</span></motion.span></h1>
+          <h1>Je bidouille.<br/><motion.span key={titleBurst} className="gradient-text title-explosion" initial={{opacity:0}} animate={{opacity:1}}><span className="title-word">{'Ça bouge.'.split('').map((letter,i)=><motion.span className="title-letter" key={`${titleBurst}-${i}`} initial={{x:(i%2?1:-1)*(42+i*6),y:(i%3-1)*54,rotate:(i%2?1:-1)*(32+i*5),scale:.25,opacity:0}} animate={{x:0,y:0,rotate:0,scale:1,opacity:1}} transition={{type:'spring',stiffness:220,damping:12,delay:i*.055}}>{letter===' '?'\u00a0':letter}</motion.span>)}</span></motion.span></h1>
           <div className="hero-chaos-row"><button className="chaos-button" onClick={triggerChaos}><Zap size={15}/> FAIS N’IMPORTE QUOI <span>↗</span></button><button className="title-replay" onClick={()=>setTitleBurst(v=>v+1)}>REFAIRE EXPLOSER LE TITRE</button></div>
           <p>Pas une agence. Pas une démo parfaite. Juste moi, du code, des idées qui me passent par la tête — et l’envie de voir ce qui se passe quand on appuie dessus.</p>
           <div className="hero-meta"><span><Zap size={14}/> 11 trucs à tester</span><span><MousePointer2 size={14}/> Vas-y, touche.</span></div>
