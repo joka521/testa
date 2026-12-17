@@ -79,7 +79,11 @@ function Figurine3D(){
       beard:new THREE.MeshStandardMaterial({color:'#211a18',metalness:0,roughness:1}),
       beardLight:new THREE.MeshStandardMaterial({color:'#392a25',metalness:0,roughness:1}),
       cloth:new THREE.MeshStandardMaterial({color:'#171d2a',metalness:0,roughness:.96}),
-      black:new THREE.MeshStandardMaterial({color:'#101827',metalness:.18,roughness:.58})
+      black:new THREE.MeshStandardMaterial({color:'#101827',metalness:.18,roughness:.58}),
+      eyeWhite:new THREE.MeshStandardMaterial({color:'#eee5dc',roughness:.42}),
+      iris:new THREE.MeshStandardMaterial({color:'#49362d',roughness:.35}),
+      pupil:new THREE.MeshStandardMaterial({color:'#100e0d',roughness:.2}),
+      lip:new THREE.MeshStandardMaterial({color:'#805044',roughness:.78})
     };
     const sphere=(parent,mat,pos,scale,geo)=>{const m=new THREE.Mesh(geo||new THREE.SphereGeometry(1,32,24),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
     const capsule=(parent,mat,pos,r,len)=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,8,16),mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
@@ -141,22 +145,37 @@ function Figurine3D(){
     }
     for(const s of [-1,1]){
       sphere(root,mats.hair,[s*.34,2.48,-.005],[.095,.22,.29]);
-      const brow=capsule(root,mats.beard,[s*.145,2.39,.304],.027,.16);brow.rotation.z=s*-.12;
-      sphere(root,mats.black,[s*.145,2.32,.319],[.055,.035,.022]);
-      sphere(root,mats.hair,[s*.145,2.32,.34],[.022,.025,.012]);
+      const brow=capsule(root,mats.hair,[s*.145,2.405,.315],.027,.17);brow.rotation.z=s*-.12;
+      // Orbite, paupières, blanc de l'œil, iris et pupille en couches.
+      sphere(root,mats.skin,[s*.145,2.315,.315],[.086,.059,.045]);
+      sphere(root,mats.eyeWhite,[s*.145,2.322,.35],[.061,.034,.023]);
+      sphere(root,mats.iris,[s*.145,2.322,.369],[.022,.025,.012]);
+      sphere(root,mats.pupil,[s*.145,2.322,.379],[.011,.016,.008]);
+      sphere(root,mats.eyeWhite,[s*.137,2.333,.385],[.006,.006,.004]);
+      const lowerLid=capsule(root,mats.skinLight,[s*.145,2.287,.352],.009,.095);lowerLid.rotation.z=s*-.08;
       sphere(root,mats.skin,[s*.255,2.13,.205],[.15,.22,.19]);
       sphere(root,mats.beard,[s*.13,2.16,.325],[.14,.085,.075]);
       sphere(root,mats.beard,[s*.18,1.99,.27],[.15,.16,.13]);
     }
     // Relief du nez, des oreilles et du regard pour mieux structurer le visage.
-    sphere(root,mats.skin,[0,2.25,.34],[.065,.105,.09]);
+    // Arête nasale et pointe modelées en plusieurs volumes doux.
+    sphere(root,mats.skin,[0,2.285,.345],[.052,.105,.072]);
+    sphere(root,mats.skinLight,[0,2.245,.397],[.047,.048,.045]);
     for(const s of [-1,1]){
+      sphere(root,mats.skin,[s*.042,2.225,.386],[.026,.018,.024]);
       sphere(root,mats.skin,[s*.397,2.31,.018],[.035,.075,.045]);
       sphere(root,mats.beard,[s*.15,2.405,.326],[.072,.022,.025]);
       sphere(root,mats.skinLight,[s*.145,2.325,.342],[.052,.012,.012]);
     }
-    sphere(root,mats.skin,[-.035,2.205,.39],[.035,.025,.035]);
-    sphere(root,mats.skin,[.035,2.205,.39],[.035,.025,.035]);
+    // Lèvre supérieure, sillon et lèvre inférieure, juste au-dessus de la barbe.
+    sphere(root,mats.lip,[0,2.105,.368],[.075,.018,.025]);
+    sphere(root,mats.skinLight,[0,2.078,.365],[.068,.014,.02]);
+    sphere(root,mats.lip,[0,2.055,.351],[.061,.017,.021]);
+    // Joues et ligne de mâchoire sous la barbe.
+    for(const s of [-1,1]){
+      sphere(root,mats.skin,[s*.245,2.19,.235],[.115,.13,.105]);
+      sphere(root,mats.beard,[s*.22,2.035,.29],[.14,.18,.12]);
+    }
     // Barbe dense et moustache, dessinant la mâchoire et le menton.
     sphere(root,mats.beard,[0,2.02,.16],[.355,.285,.255]);
     sphere(root,mats.beard,[0,2.12,.326],[.105,.035,.035]);
@@ -169,6 +188,11 @@ function Figurine3D(){
       sphere(root,mats.beardLight,[s*.045,2.145,.355],[.055,.035,.025]);
     }
     sphere(root,mats.skinLight,[0,2.19,.365],[.045,.025,.025]);
+    // Détails d'oreilles : pavillon et creux subtil.
+    for(const s of [-1,1]){
+      sphere(root,mats.skinLight,[s*.414,2.31,.048],[.014,.045,.022]);
+      sphere(root,mats.beardLight,[s*.421,2.31,.068],[.008,.022,.012]);
+    }
     // Micro-relief de barbe.
     for(let i=0;i<95;i++){
       const side=i%2===0?-1:1,t=((i*37)%97)/97;
