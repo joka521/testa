@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Check, Code2, Copy, Heart, Layers3, Menu, Moon, MousePointer2, Search, SlidersHorizontal, Sparkles, Sun, X, Zap, RotateCcw } from 'lucide-react';
@@ -52,38 +53,88 @@ function Studio(){
   </section>;
 }
 
+
 function Figurine3D(){
-  const [finish,setFinish]=useState('chrome');
-  const [spinning,setSpinning]=useState(true);
-  const [turn,setTurn]=useState(0);
-  const finishes={chrome:{label:'CHROME',a:'#d8e5f5',b:'#7187a8',c:'#8df3e7'},neon:{label:'NÉON',a:'#a58aff',b:'#5034a8',c:'#5ef0dc'},gold:{label:'OR',a:'#ffe2a0',b:'#a66a2c',c:'#fff0c4'}};
-  const f=finishes[finish];
+  const mount=useRef(null),sceneRef=useRef(null);
+  const [finish,setFinish]=useState('chrome'),[auto,setAuto]=useState(true);
+  useEffect(()=>{
+    const host=mount.current;if(!host)return;
+    const scene=new THREE.Scene();scene.background=new THREE.Color('#090d18');scene.fog=new THREE.Fog('#090d18',7,15);
+    const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,2.1,7.8);
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+    scene.add(new THREE.HemisphereLight(0xb9d8ff,0x182033,2.1));
+    const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(4,6,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+    const rim=new THREE.PointLight(0x62e8dc,28,9);rim.position.set(-3,2.8,-2);scene.add(rim);
+    const pink=new THREE.PointLight(0x9b7aff,16,8);pink.position.set(3,1,-2);scene.add(pink);
+    const root=new THREE.Group();scene.add(root);
+    const mats={
+      metal:new THREE.MeshStandardMaterial({color:'#c6d3e6',metalness:.82,roughness:.22}),
+      dark:new THREE.MeshStandardMaterial({color:'#202b40',metalness:.55,roughness:.32}),
+      glow:new THREE.MeshStandardMaterial({color:'#67e6db',metalness:.45,roughness:.25,emissive:'#145d5a',emissiveIntensity:1.1}),
+      skin:new THREE.MeshStandardMaterial({color:'#a9b8cb',metalness:.22,roughness:.42}),
+      black:new THREE.MeshStandardMaterial({color:'#101827',metalness:.3,roughness:.4})
+    };
+    const sphere=(parent,mat,pos,scale,geo)=>{const m=new THREE.Mesh(geo||new THREE.SphereGeometry(1,32,24),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+    const capsule=(parent,mat,pos,r,len)=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,8,16),mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+    // Collector body: layered, sculpted armor rather than flat cut-out shapes.
+    sphere(root,mats.dark,[0,1.22,0],[.57,.72,.34]);
+    sphere(root,mats.metal,[0,1.43,.015],[.52,.47,.355]);
+    sphere(root,mats.glow,[0,1.42,.335],[.16,.19,.035]);
+    sphere(root,mats.metal,[0,2.12,0],[.39,.43,.34]);
+    sphere(root,mats.dark,[0,2.39,-.015],[.405,.22,.35]);
+    // Faceplate and eyes
+    sphere(root,mats.skin,[0,2.08,.285],[.29,.22,.105]);
+    sphere(root,mats.glow,[-.115,2.12,.378],[.045,.025,.018]);
+    sphere(root,mats.glow,[.115,2.12,.378],[.045,.025,.018]);
+    sphere(root,mats.dark,[0,1.88,.18],[.14,.055,.12]);
+    // Neck, shoulder armor and arms
+    capsule(root,mats.dark,[0,1.78,0],.15,.18);
+    sphere(root,mats.metal,[-.51,1.66,0],[.24,.23,.27]);
+    sphere(root,mats.metal,[.51,1.66,0],[.24,.23,.27]);
+    capsule(root,mats.dark,[-.66,1.25,0],.14,.53).rotation.z=-.12;
+    capsule(root,mats.dark,[.66,1.25,0],.14,.53).rotation.z=.12;
+    sphere(root,mats.glow,[-.69,.91,.06],[.16,.16,.16]);
+    sphere(root,mats.glow,[.69,.91,.06],[.16,.16,.16]);
+    // Legs, knee guards and boots
+    capsule(root,mats.dark,[-.23,.48,0],.19,.55);
+    capsule(root,mats.dark,[.23,.48,0],.19,.55);
+    sphere(root,mats.metal,[-.23,.43,.17],[.17,.16,.09]);
+    sphere(root,mats.metal,[.23,.43,.17],[.17,.16,.09]);
+    sphere(root,mats.black,[-.23,.13,.09],[.23,.15,.34]);
+    sphere(root,mats.black,[.23,.13,.09],[.23,.15,.34]);
+    // Chest insignia and seams
+    const stripe=sphere(root,mats.glow,[0,1.52,.36],[.035,.2,.018]);
+    stripe.rotation.z=.2;
+    const belt=new THREE.Mesh(new THREE.TorusGeometry(.39,.035,8,48),mats.glow);belt.position.set(0,1.03,0);belt.rotation.x=Math.PI/2;root.add(belt);
+    // Display plinth and ground
+    const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.8,.88,.18,64),mats.dark);plinth.position.y=-.04;plinth.castShadow=true;plinth.receiveShadow=true;scene.add(plinth);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(.79,.018,8,80),mats.glow);ring.rotation.x=Math.PI/2;ring.position.y=.055;scene.add(ring);
+    const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),new THREE.MeshStandardMaterial({color:'#090d18',roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-.14;floor.receiveShadow=true;scene.add(floor);
+    sceneRef.current={root,mats,renderer,scene,camera,plinth,ring};
+    let dragging=false,lastX=0,lastY=0,vel=0,frame=0;
+    const down=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture?.(e.pointerId)};
+    const move=e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;root.rotation.y+=dx*.012;root.rotation.x=Math.max(-.35,Math.min(.35,root.rotation.x+dy*.006));vel=dx*.0008;lastX=e.clientX;lastY=e.clientY};
+    const up=()=>{dragging=false};
+    renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.addEventListener('pointermove',move);renderer.domElement.addEventListener('pointerup',up);renderer.domElement.addEventListener('pointercancel',up);
+    const resize=()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
+    const ro=new ResizeObserver(resize);ro.observe(host);resize();
+    const tick=()=>{frame=requestAnimationFrame(tick);if(!dragging){if(autoRef.current)root.rotation.y+=.004;else root.rotation.y+=vel;vel*=.94}renderer.render(scene,camera)};
+    tick();
+    return()=>{cancelAnimationFrame(frame);ro.disconnect();renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up);renderer.domElement.removeEventListener('pointercancel',up);renderer.dispose();host.removeChild(renderer.domElement);scene.traverse(o=>{if(o.geometry)o.geometry.dispose()})};
+  },[]);
+  const autoRef=useRef(auto);useEffect(()=>{autoRef.current=auto},[auto]);
+  useEffect(()=>{const x=sceneRef.current;if(!x)return;const sets={chrome:{metal:'#c6d3e6',dark:'#202b40',glow:'#67e6db'},neon:{metal:'#9d8aff',dark:'#201a42',glow:'#66f2df'},gold:{metal:'#f4c879',dark:'#49331d',glow:'#fff0b0'}};const c=sets[finish];x.mats.metal.color.set(c.metal);x.mats.dark.color.set(c.dark);x.mats.glow.color.set(c.glow);x.mats.glow.emissive.set(c.glow)},[finish]);
   return <section className="figurine-section">
-    <div className="figurine-heading"><div><div className="section-kicker">OBJET 3D / PIÈCE DE COLLECTION</div><h2>Une figurine.<br/><span>Un autre angle.</span></h2><p>Un personnage stylisé en volume, à observer sous tous les angles.</p></div><span className="figurine-index">FIG. 001 — 360°</span></div>
+    <div className="figurine-heading"><div><div className="section-kicker">VRAI RENDU 3D / OBJET DE COLLECTION</div><h2>La pièce maîtresse.<br/><span>En trois dimensions.</span></h2><p>Un personnage sculpté en volumes, éclairé en temps réel. Attrape-le et fais-le pivoter librement.</p></div><span className="figurine-index">FIG. 001 — WEBGL</span></div>
     <div className="figurine-layout">
-      <div className="figurine-stage" style={{'--fig-a':f.a,'--fig-b':f.b,'--fig-c':f.c}}>
-        <div className="fig-backdrop"/><div className="fig-halo"/>
-        <motion.div className="fig-turntable" animate={{rotateY:spinning?360:turn}} transition={spinning?{duration:12,repeat:Infinity,ease:'linear'}:{type:'spring',stiffness:90,damping:18}}>
-          <div className="fig-shadow"/>
-          <div className="fig-character">
-            <div className="fig-head"><i className="fig-hair"/><i className="fig-face"/><i className="fig-eye eye-left"/><i className="fig-eye eye-right"/></div>
-            <div className="fig-neck"/>
-            <div className="fig-body"><i className="fig-chest"/><i className="fig-emblem">✦</i><i className="fig-belt"/></div>
-            <div className="fig-arm arm-left"><i/></div><div className="fig-arm arm-right"><i/></div>
-            <div className="fig-leg leg-left"><i className="fig-boot"/></div><div className="fig-leg leg-right"><i className="fig-boot"/></div>
-          </div>
-          <div className="fig-base"><span>MOTION LAB</span></div>
-        </motion.div>
-        <div className="fig-stage-label"><span>VUE 360°</span><span>MODÈLE CONCEPTUEL</span></div>
-      </div>
+      <div className="figurine-stage real-3d-stage"><div className="real-3d-canvas" ref={mount}/><div className="fig-stage-label"><span>GLISSER POUR ORIENTER</span><span>RENDU TEMPS RÉEL</span></div></div>
       <div className="figurine-controls">
-        <div className="console-label">01 / FINITION</div>
-        <div className="fig-finishes">{Object.entries(finishes).map(([id,v])=><button key={id} className={finish===id?'active':''} onClick={()=>setFinish(id)}><i style={{'--finish-a':v.a,'--finish-b':v.b}}/><span>{v.label}</span></button>)}</div>
+        <div className="console-label">01 / MATÉRIAUX</div>
+        <div className="fig-finishes">{[['chrome','CHROME'],['neon','NÉON'],['gold','OR BROSSÉ']].map(([id,label])=><button key={id} className={finish===id?'active':''} onClick={()=>setFinish(id)}><i className={'finish-'+id}/><span>{label}</span></button>)}</div>
         <div className="fig-control-rule"/>
-        <div className="console-label">02 / OBSERVATION</div>
-        <button className="fig-spin-toggle" onClick={()=>setSpinning(v=>!v)}><span className={spinning?'fig-pause':'fig-play'}>{spinning?'Ⅱ':'▶'}</span>{spinning?'Mettre en pause':'Relancer la rotation'}</button>
-        <div className="fig-turn-buttons"><button onClick={()=>{setSpinning(false);setTurn(v=>v-90)}}>− 90°</button><button onClick={()=>{setSpinning(false);setTurn(v=>v+90)}}>+ 90°</button></div>
-        <p className="fig-note">La figurine tourne sur elle-même. Change sa finition ou arrête-la pour explorer chaque angle.</p>
+        <div className="console-label">02 / ROTATION</div>
+        <button className="fig-spin-toggle" onClick={()=>setAuto(v=>!v)}><span className={auto?'fig-pause':'fig-play'}>{auto?'Ⅱ':'▶'}</span>{auto?'Pause automatique':'Reprendre la rotation'}</button>
+        <p className="fig-note">Fais glisser ton doigt sur la figurine pour l’observer sous tous les angles. Le rendu utilise une vraie scène 3D avec éclairage et matériaux.</p>
       </div>
     </div>
   </section>;
