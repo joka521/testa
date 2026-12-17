@@ -286,11 +286,11 @@ function App(){
   const chaosTimer=useRef(null);
   const triggerChaos=()=>{setChaos(false);window.clearTimeout(chaosTimer.current);requestAnimationFrame(()=>setChaos(true));chaosTimer.current=window.setTimeout(()=>setChaos(false),1850)};
   useEffect(()=>()=>window.clearTimeout(chaosTimer.current),[]);
-  useEffect(()=>{const timer=window.setTimeout(()=>setIntroTear(false),2350);return()=>window.clearTimeout(timer)},[]);
+  useEffect(()=>{let timer;const finish=()=>{timer=window.setTimeout(()=>setIntroTear(false),1900)};if(document.readyState==='complete')finish();else window.addEventListener('load',finish,{once:true});const fallback=window.setTimeout(()=>setIntroTear(false),4200);return()=>{window.removeEventListener('load',finish);window.clearTimeout(timer);window.clearTimeout(fallback)}},[]);
   const reduced=useReducedMotion(),groups=['Tout',...new Set(items.map(i=>i.group))];
   const visible=items.filter(i=>(filter==='Tout'||i.group===filter)&&(i.title+i.desc+i.group).toLowerCase().includes(search.toLowerCase()));
   return <div className={(dark?'app dark':'app light')+(chaos?' chaos-burst':'')}>
-    {introTear&&<div className="intro-tear" aria-hidden="true"><div className="tear-top"><span className="tear-stamp">J. / LE LABO</span><b>ON ARRACHE LE DÉCOR.</b></div><div className="tear-bottom"><span>FAIT À LA MAIN — JOKA521</span></div></div>}
+    {introTear&&<div className="intro-tear" aria-hidden="true"><div className="tear-top"/><div className="tear-bottom"/><div className="tear-center"><span className="tear-mark">j.</span><b>JOKA — LE LABO</b><small>ÇA SE DÉCHIRE, ÇA COMMENCE.</small><i><em/></i></div></div>}
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><span className="brand-monogram">j.</span></span><span>JOKA<span className="brand-light"> — LE LABO</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
