@@ -139,3 +139,58 @@
 .drag-object span:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#14243d;right:-3px;top:-3px}
 .drag-floor{position:absolute;bottom:15px;width:180px;height:13px;border-radius:50%;background:radial-gradient(ellipse,#6f9aff35,transparent 70%);filter:blur(3px);pointer-events:none}
 .demo-stage:has(.drag-demo-wrap){height:155px}
+
+/* JOKA / MOTION DEPT. — signature art direction */
+.app{--bg:#11110f;--surface:#191916;--surface2:#22221d;--line:#39382f;--text:#f2eddf;--muted:#aaa596;--faint:#777467;--blue:#ff7048;--cyan:#d7ff3f;--pink:#ff7048;--shadow:0 18px 55px #0005}
+.app.light{--bg:#eee9dc;--surface:#f7f3e9;--surface2:#e5dfd0;--line:#c9c1b0;--text:#171713;--muted:#5e5a50;--faint:#898273;--blue:#e34f2c;--cyan:#5d701a;--pink:#e34f2c;--shadow:0 16px 45px #51462b12}
+.app:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);mix-blend-mode:soft-light}
+.ambient{display:none}
+.brand{font-family:'DM Mono',monospace;letter-spacing:-.04em;font-size:12px}
+.brand-mark{border-radius:3px;background:var(--cyan);color:#171713;width:35px;height:35px;transform:rotate(-7deg)}
+.brand-monogram{font:900 19px/.9 'DM Mono';letter-spacing:-.16em}
+.brand-light{font-weight:400;color:var(--muted)}
+.topbar{border-bottom:1px solid var(--line)}
+.main-nav button.active{background:var(--cyan);color:#171713;border-radius:3px}
+.main-nav button{border-radius:3px;font-family:'DM Mono';font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.theme-button{border-radius:3px}
+.hero-signature{max-width:none;min-height:570px;padding:72px 0 64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:38px;align-items:center}
+.hero-copy{max-width:680px;position:relative;z-index:2}
+.hero-signature .eyebrow{font:9px 'DM Mono';letter-spacing:.16em;text-transform:uppercase}
+.hero-signature h1{font-size:clamp(58px,8.5vw,104px);line-height:.88;letter-spacing:-.095em;margin:28px 0 25px;font-weight:900}
+.hero-signature .gradient-text{background:none;color:var(--cyan)}
+.hero-signature>div>p{max-width:490px;font-size:15px;line-height:1.8;color:var(--muted)}
+.hero-signature .hero-meta{gap:20px;margin-top:27px;color:var(--text);font:9px 'DM Mono';letter-spacing:.06em;text-transform:uppercase}
+.hero-signature .hero-meta svg{color:var(--cyan)}
+.hero-signature-line{display:flex;justify-content:space-between;gap:12px;max-width:490px;border-top:1px solid var(--line);margin-top:42px;padding-top:12px;color:var(--faint);font:8px 'DM Mono';letter-spacing:.13em}
+.hero-art{height:390px;max-width:430px;width:100%;justify-self:end;position:relative;overflow:hidden;border:1px solid var(--line);background:#d7ff3f;color:#171713;isolation:isolate;transform:rotate(2deg);box-shadow:12px 12px 0 var(--line)}
+.app.light .hero-art{background:#d7ff3f}
+.hero-art-grid{position:absolute;inset:0;background-image:linear-gradient(#1717131c 1px,transparent 1px),linear-gradient(90deg,#1717131c 1px,transparent 1px);background-size:25px 25px}
+.hero-art-ring{position:absolute;border:1px solid #17171380;border-radius:50%;left:50%;top:47%;transform:translate(-50%,-50%)}
+.ring-a{width:285px;height:285px}
+.ring-b{width:215px;height:215px;border-style:dashed;animation:signature-spin 28s linear infinite}
+@keyframes signature-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-art-cross{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font-size:235px;line-height:1;font-weight:200;color:#171713;animation:signature-pulse 4s ease-in-out infinite}
+@keyframes signature-pulse{50%{transform:translate(-50%,-50%) rotate(22deg) scale(.86)}}
+.hero-art-mark{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-12deg);font:900 104px/.8 'DM Mono';letter-spacing:-.18em;color:#f2eddf;text-shadow:5px 5px 0 #171713}
+.hero-art-mark span{color:#ff7048}
+.hero-art-index{position:absolute;top:15px;right:17px;font:10px 'DM Mono';letter-spacing:.14em}
+.hero-art-caption{position:absolute;left:17px;bottom:15px;font:900 18px/.9 'DM Mono';letter-spacing:-.08em}
+.hero-art-side{position:absolute;right:15px;bottom:17px;writing-mode:vertical-rl;font:8px 'DM Mono';letter-spacing:.15em}
+.section-kicker,.console-label,.card-number{font-family:'DM Mono';letter-spacing:.14em}
+.studio,.demo-card,.capability-card,.figurine-controls,.lab-console,.principle-card{border-radius:4px}
+.demo-card{background:var(--surface);box-shadow:none}
+.demo-card:after{display:none}
+.capability-card{background:var(--surface);box-shadow:none}
+.cap-visual{border-radius:2px;background-color:var(--bg)}
+.filters button,.filter-search,.back-button,.lab-reset,.preset-list button{border-radius:3px}
+.filters button.chosen{background:var(--cyan);border-color:var(--cyan);color:#171713}
+.footer{font:8px 'DM Mono';letter-spacing:.14em}
+@media(max-width:700px){
+ .hero-signature{min-height:0;padding:55px 0 48px;grid-template-columns:1fr;gap:30px}
+ .hero-signature h1{font-size:clamp(57px,15vw,82px);margin:23px 0}
+ .hero-signature>div>p{font-size:13px}
+ .hero-art{height:285px;max-width:none;width:calc(100% - 10px);justify-self:center}
+ .ring-a{width:220px;height:220px}.ring-b{width:165px;height:165px}
+ .hero-art-cross{font-size:175px}.hero-art-mark{font-size:83px}
+ .hero-signature-line{margin-top:29px}
+}
