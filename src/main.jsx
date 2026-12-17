@@ -287,27 +287,38 @@ function App(){
   const visible=items.filter(i=>(filter==='Tout'||i.group===filter)&&(i.title+i.desc+i.group).toLowerCase().includes(search.toLowerCase()));
   return <div className={dark?'app dark':'app light'}>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
-    <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><span className="brand-monogram">J/</span></span><span>JOKA<span className="brand-light"> / MOTION DEPT.</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
+    <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><span className="brand-monogram">j.</span></span><span>JOKA<span className="brand-light"> — LE LABO</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
-      <section className="hero hero-signature"><div className="hero-copy"><div className="eyebrow"><span className="pulse-dot"/> STUDIO INDÉPENDANT / DIJON — FR</div><h1>Du mouvement.<br/><span className="gradient-text">Du caractère.</span></h1><p>Je joue avec le code comme d’autres avec la matière. Des idées testées à la main, des détails qui claquent, des interactions qui ont quelque chose à raconter.</p><div className="hero-meta"><span><Zap size={14}/> 11 expériences vivantes</span><span><MousePointer2 size={14}/> Touche. Bouge. Teste.</span></div><div className="hero-signature-line"><span>FAIT AVEC CURIOSITÉ</span><span>JOKA521 — 2026</span></div></div><div className="hero-art" aria-label="Signature graphique Joka Motion"><div className="hero-art-grid"/><div className="hero-art-ring ring-a"/><div className="hero-art-ring ring-b"/><div className="hero-art-cross">✳</div><div className="hero-art-mark">J<span>/</span></div><div className="hero-art-index">N° 021</div><div className="hero-art-caption">MOUVEMENT<br/>AVANT TOUT</div><div className="hero-art-side">MATIÈRE / RYTHME / INTENTION</div></div></section>
-      <Studio/><Figurine3D/>
-      <section className="capability-showcase">
-        <div className="capability-heading"><div><div className="section-kicker">NOTRE UNIVERS CRÉATIF / 06 DOMAINES</div><h2>Imagine.<br/><span>Nous lui donnons vie.</span></h2></div><p>Découvre jusqu’où une interface peut aller : matière, lumière, profondeur, rythme et interactions qui répondent à chacun de tes gestes.</p></div>
-        <div className="capability-grid">
-          <article className="capability-card cap-fluid"><div className="cap-visual"><i/><b/><span/></div><small>01 / MATIÈRE EN MOUVEMENT</small><h3>Fluidité et formes organiques</h3><p>Des formes qui respirent, se déforment et réagissent.</p></article>
-          <article className="capability-card cap-depth"><div className="cap-visual"><i/><b>3D</b><span/></div><small>02 / DESIGN SPATIAL</small><h3>Profondeur et dimension</h3><p>Perspective, volume, parallaxe et objets vivants.</p></article>
-          <article className="capability-card cap-light"><div className="cap-visual"><i/><b/><span/></div><small>03 / LUMIÈRE ET ATMOSPHÈRE</small><h3>Jeux de lumière</h3><p>Reflets, halos, transparence et matières lumineuses.</p></article>
-          <article className="capability-card cap-physics"><div className="cap-visual"><i/><b/><span/></div><small>04 / MOTEUR PHYSIQUE</small><h3>Mouvement et physique</h3><p>Inertie, ressorts, rebonds et gestes naturels.</p></article>
-          <article className="capability-card cap-type"><div className="cap-visual"><b>MOTS</b><i/></div><small>05 / TYPOGRAPHIE CINÉTIQUE</small><h3>Typographie vivante</h3><p>Des mots qui deviennent une expérience visuelle.</p></article>
-          <article className="capability-card cap-interface"><div className="cap-visual"><i/><b/><span/></div><small>06 / DESIGN D’INTERACTION</small><h3>Des interfaces vivantes</h3><p>Des composants précis, tactiles et mémorables.</p></article>
+      <sect<section className="hero hero-signature">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="pulse-dot"/> COIN DE TEST / OUVERT TARD</div>
+          <h1>Je bidouille.<br/><span className="gradient-text">Ça bouge.</span></h1>
+          <p>Pas une agence. Pas une démo parfaite. Juste moi, du code, des idées qui me passent par la tête — et l’envie de voir ce qui se passe quand on appuie dessus.</p>
+          <div className="hero-meta"><span><Zap size={14}/> 11 trucs à tester</span><span><MousePointer2 size={14}/> Vas-y, touche.</span></div>
+          <div className="hero-signature-line"><span>FAIT À LA MAIN (ENFIN, PRESQUE)</span><span>JOKA521 / 2026</span></div>
         </div>
+        <div className="hero-art" aria-label="Affiche dessinée à la main pour le labo Joka">
+          <div className="hero-art-paper"><span className="paper-note">NE PAS<br/>REGARDER.</span><span className="paper-big">ÇA<br/>BOUGE<span>!</span></span><span className="paper-scribble">↗</span><span className="paper-tape"/></div>
+          <div className="hero-art-caption">UN PETIT LABO<br/>SANS MODE D’EMPLOI</div>
+          <div className="hero-art-index">FEUILLE 01 — J.</div>
+        </div>
+      </section>  <Studio/><Figurine3D/>
+      <section className="notebook-section">
+        <div className="notebook-heading"><span>QUELQUES NOTES EN VRAC</span><span>PAGE 02 / CARNET</span></div>
+        <h2>J’aime quand<br/>ça <em>répond.</em></h2>
+        <div className="notebook-notes">
+          <p><b>01.</b> Un bouton qui a du poids, c’est mieux qu’un bouton qui fait juste joli.</p>
+          <p><b>02.</b> Un mouvement doit servir à quelque chose. Sinon, autant le virer.</p>
+          <p><b>03.</b> Je teste, je rate, je recommence. C’est aussi ça le plaisir.</p>
+        </div>
+        <div className="notebook-foot"><span>NOTE PERSONNELLE — PAS UNE RÈGLE</span><span>✳</span></div>
       </section>
       <section className="library"><div className="library-head"><div><div className="section-kicker">LES EXPÉRIENCES</div><h2>Explorer les interactions <span>({visible.length.toString().padStart(2,'0')})</span></h2></div><label className="filter-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Rechercher une expérience…"/>{search&&<button onClick={()=>setSearch('')}><X size={13}/></button>}</label></div>
       <div className="filters">{groups.map(g=><button key={g} className={filter===g?'chosen':''} onClick={()=>setFilter(g)}>{g}</button>)}</div>
       <motion.div layout className="demo-grid">{visible.map(item=><motion.article layout key={item.id} className="demo-card" initial={reduced?false:{opacity:0,y:15}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:.96}} transition={{duration:.25}}><div className="card-top"><span className="card-number">{item.n} / {item.group.toUpperCase()}</span><ArrowDownRight size={16} className="card-arrow"/></div><div className="card-title"><h3>{item.title}</h3><p>{item.desc}</p></div><Demo item={item}/></motion.article>)}</motion.div>
       {visible.length===0&&<div className="empty">Aucune expérience trouvée. Essaie un autre mot.</div>}</section>
     </motion.div>:page==='principles'?<motion.section key="principles" className="principles-page" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.28}}><div className="eyebrow"><span className="pulse-dot"/> NOTES DE DESIGN</div><h1>Le mouvement<br/><span className="gradient-text">a du sens.</span></h1><p className="principles-intro">Une bonne animation n’est pas là pour décorer. Elle explique, rassure et donne du rythme.</p><div className="principle-grid">{[{n:'01',t:'Retour visuel',d:'Chaque action mérite une réponse visible. L’interface confirme que le geste a été compris.'},{n:'02',t:'Continuité',d:'Les transitions préservent le contexte et aident à comprendre où l’on va.'},{n:'03',t:'Personnalité',d:'Un peu de rebond, une courbe bien choisie : la marque prend vie sans ralentir.'},{n:'04',t:'Accessibilité',d:'Respecter prefers-reduced-motion et ne jamais faire dépendre une action de l’animation.'}].map(p=><article className="principle-card" key={p.n}><span>{p.n}</span><h3>{p.t}</h3><p>{p.d}</p></article>)}</div><button className="back-button" onClick={()=>setPage('playground')}>Retour au laboratoire <ArrowUpRight size={16}/></button></motion.section>:null}</AnimatePresence></main>
-    <footer className="footer"><span><Layers3 size={14}/> CRÉÉ PAR CURIOSITÉ</span><span>IMAGINÉ AVEC <Heart size={12} fill="currentColor"/></span><span>JOKA521 / TESTA</span></footer>
+    <footer className="footer"><span>FAIT SANS PLAN DE CARRIÈRE</span><span>SI ÇA BOUGE, C’EST BON SIGNE.</span><span>JOKA521 / FIN DU CARNET</span></footer>
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
