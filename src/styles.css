@@ -448,3 +448,37 @@ button{-webkit-tap-highlight-color:transparent}
 @keyframes tear-open-top{0%{transform:translateY(0) rotate(0) skewX(0);filter:drop-shadow(0 7px 5px rgba(25,20,12,.18))}9%{transform:translateY(1.2%) rotate(-.25deg) skewX(-.3deg)}24%{transform:translateY(-2%) rotate(.45deg) skewX(.5deg)}42%{transform:translateY(-15%) rotate(-.8deg) skewX(-.5deg)}68%{transform:translateY(-64%) rotate(-1.7deg) skewX(.7deg)}100%{transform:translateY(-115%) rotate(-3deg) skewX(-.8deg);filter:drop-shadow(0 0 0 transparent)}}
 @keyframes tear-open-bottom{0%{transform:translateY(0) rotate(0) skewX(0);filter:drop-shadow(0 -7px 5px rgba(25,20,12,.18))}9%{transform:translateY(-1.2%) rotate(.25deg) skewX(.3deg)}24%{transform:translateY(2%) rotate(-.45deg) skewX(-.5deg)}42%{transform:translateY(15%) rotate(.8deg) skewX(.5deg)}68%{transform:translateY(64%) rotate(1.7deg) skewX(-.7deg)}100%{transform:translateY(115%) rotate(3deg) skewX(.8deg);filter:drop-shadow(0 0 0 transparent)}}
 @media(prefers-reduced-motion:reduce){.tear-top,.tear-bottom{animation-duration:2.1s!important;animation-delay:0s!important}}
+
+/* Formulaire vivant — parcours conversationnel */
+.wizard-stage{height:auto;min-height:320px;align-items:stretch;padding:7px 0 0}
+.wizard-demo{width:min(100%,390px);margin:0 auto;text-align:left;color:var(--text);background:#eee7d9;border:1px solid #c8bda9;padding:16px 17px 12px;box-shadow:4px 5px 0 #b8ad99;transform:rotate(-.35deg);color:#29271f}
+.wizard-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 8px 'DM Mono';letter-spacing:.1em;color:#6d6659}
+.wizard-top small{font-size:7px;color:#a14d32}
+.wizard-progress{height:3px;background:#d3c9b8;margin:12px 0 17px;overflow:hidden}
+.wizard-progress i{display:block;height:100%;background:#df6542}
+.wizard-question{min-height:126px}
+.wizard-question>label{display:block;font:800 17px Manrope;letter-spacing:-.045em;margin-bottom:13px;color:#29271f}
+.wizard-question>input,.wizard-question>textarea{width:100%;border:0;border-bottom:1px solid #a99d88;border-radius:0;background:rgba(255,255,255,.35);padding:11px 9px;color:#29271f;outline:none;font:12px Manrope;resize:vertical}
+.wizard-question>input:focus,.wizard-question>textarea:focus{border-color:#df6542;box-shadow:0 1px 0 #df6542}
+.wizard-question>input::placeholder,.wizard-question>textarea::placeholder{color:#9a9182}
+.wizard-choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.wizard-choices button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 10px;border:1px solid #c8bda9;background:#f7f2e8;color:#494438;text-align:left;font-size:10px}
+.wizard-choices button.selected{border-color:#df6542;background:#f8dfd3;color:#8f3e29}
+.wizard-choices button span{font-weight:900}
+.wizard-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.wizard-actions button{min-height:36px;padding:0 12px;font:800 9px 'DM Mono';letter-spacing:.04em}
+.wizard-back{border:1px solid #c8bda9;background:transparent;color:#746b5c}
+.wizard-next{margin-left:auto;border:1px solid #29271f;background:#29271f;color:#f5eee2;box-shadow:3px 3px 0 #df6542}
+.wizard-next:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.wizard-next span{margin-left:7px;color:#c5dd67}
+.wizard-foot{margin-top:15px;padding-top:8px;border-top:1px dashed #c8bda9;color:#928878;font:6px 'DM Mono';letter-spacing:.09em}
+.wizard-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wizard-summary p{margin:0;padding:7px;background:#f7f2e8;border:1px solid #d8cebd;min-width:0}
+.wizard-summary small,.wizard-summary b{display:block}
+.wizard-summary small{font:7px 'DM Mono';color:#968b78;margin-bottom:4px}
+.wizard-summary b{font-size:10px;overflow-wrap:anywhere;color:#373329}
+.wizard-success{display:grid;justify-items:center;gap:8px;padding:14px 0;text-align:center}
+.wizard-success>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#c9dc87;color:#33401b;font-weight:900}
+.wizard-success>b{font-size:16px}
+.wizard-success>small{font-size:9px;color:#827967}
+@media(max-width:700px){.wizard-stage{min-height:335px;padding-top:8px}.wizard-demo{padding:14px 13px 11px}.wizard-question>label{font-size:16px}.wizard-question{min-height:135px}.wizard-actions button{min-height:40px}.wizard-choices button{min-height:39px}}
