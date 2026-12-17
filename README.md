@@ -1,29 +1,31 @@
 # Motion Lab
 
-Un mini laboratoire de micro-interactions UI : 10 expériences interactives en HTML, CSS et JavaScript vanilla.
+Playground de 10 micro-interactions construit avec React, Vite et Framer Motion.
 
-## Démo locale
+## Développement local
 
-Ouvre simplement `index.html` dans ton navigateur.
+```bash
+npm install
+npm run dev
+```
 
-## Publier avec GitHub Pages
+## Publication GitHub Pages
 
-1. Ouvre **Settings → Pages** dans ce dépôt.
-2. Dans **Build and deployment**, choisis **Deploy from a branch**.
-3. Sélectionne la branche **main** et le dossier **/(root)**, puis sauvegarde.
-4. GitHub publiera le site à l'adresse `https://joka521.github.io/testa/` après le déploiement.
+Le site est compilé automatiquement par le workflow `.github/workflows/deploy.yml` à chaque push sur `main`.
+
+Dans **Settings → Pages → Build and deployment**, la source doit être **GitHub Actions**. Ne pas utiliser « Deploy from a branch » : le dépôt contient le code source Vite et le site publié doit provenir du dossier `dist` généré par le build.
+
+URL publique : https://joka521.github.io/testa/
 
 ## Les 10 interactions
 
-1. Liquid heart — feedback animé au clic.
-2. Toggle squash & stretch — interrupteur avec rebond.
-3. Segmented control — sélection de vue.
-4. Expanding search bar — champ qui s'étend au focus.
-5. Menu transform-origin — menu animé depuis son ancrage.
-6. Skeleton — placeholders avec shimmer.
-7. Morphing button — bouton qui devient une confirmation.
-8. Hold to confirm — confirmation par appui prolongé.
-9. Magnetic button — attraction douce vers le pointeur.
-10. Velocity tilt — carte 3D sensible au mouvement.
-
-Aucune dépendance JavaScript ni étape de build.
+1. Liquid heart
+2. Squash & stretch toggle
+3. Segmented control
+4. Expanding search
+5. Transform-origin menu
+6. Skeleton loader
+7. Morphing button
+8. Hold to confirm
+9. Magnetic button
+10. Velocity tilt 3D
