@@ -98,7 +98,27 @@ function Figurine3D(){
       capsule(root,mats.cloth,[s*.56,1.43,0],.17,.48).rotation.z=s*-.18;
       sphere(root,mats.cloth,[s*.64,1.12,.015],[.17,.2,.17]);
       capsule(root,mats.skin,[s*.65,.94,.015],.105,.18);
-      sphere(root,mats.skin,[s*.65,.78,.035],[.105,.13,.075]);
+      // Paume, doigts séparés et pouce opposable : une vraie main lisible en rotation.
+      sphere(root,mats.skin,[s*.65,.77,.045],[.125,.125,.075]);
+      const fingerX=[-.085,-.028,.029,.086];
+      const fingerLen=[.135,.17,.16,.125];
+      fingerX.forEach((dx,i)=>{
+        const x=s*.65+dx;
+        const len=fingerLen[i];
+        const f=capsule(root,mats.skin,[x,.665-len*.18,.055],.025,len);
+        f.rotation.z=s*-.035;
+        sphere(root,mats.skin,[x,.665-len*.68,.055],[.026,.028,.026]);
+      });
+      const thumb=capsule(root,mats.skin,[s*.79,.755,.065],.029,.13);
+      thumb.rotation.z=s*-.78;
+      sphere(root,mats.skin,[s*.835,.705,.07],[.03,.035,.03]);
+      // Plis de paume et petites articulations.
+      for(let k=0;k<3;k++){
+        const crease=new THREE.Mesh(new THREE.TorusGeometry(.025,.004,5,14,Math.PI),mats.skinLight);
+        crease.position.set(s*.65+(.0+(k-1)*.025),.785,.112);
+        crease.rotation.set(0,0,Math.PI);
+        root.add(crease);
+      }
       capsule(root,mats.black,[s*.19,.39,0],.17,.57);
       armor(root,mats.black,[s*.19,.09,.04],[.32,.19,.46],.07);
       armor(root,mats.dark,[s*.19,-.015,.09],[.34,.08,.49],.035);
