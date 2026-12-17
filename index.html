@@ -12,6 +12,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (() => {
+        const report = (message) => {
+          const root = document.getElementById('root');
+          if (!root || root.children.length) return;
+          root.innerHTML = '<main style="font:16px system-ui;padding:24px;color:#222"><h2>Motion Lab — erreur de démarrage</h2><p>Le site est bien chargé, mais son application ne démarre pas.</p><pre style="white-space:pre-wrap;background:#f2f2f2;padding:12px;border-radius:8px"></pre><p>Envoie cette erreur à ChatGPT pour corriger le problème.</p></main>';
+          root.querySelector('pre').textContent = message;
+        };
+        window.addEventListener('error', (event) => report(event.message || 'Échec de chargement du script : ' + (event.filename || 'inconnu')));
+        window.addEventListener('unhandledrejection', (event) => report(String(event.reason?.stack || event.reason || 'Erreur JavaScript inconnue')));
+        setTimeout(() => { if (!document.getElementById('root')?.children.length) report('Aucun rendu React après 8 secondes. Vérifie le chargement du fichier JavaScript et les blocages du navigateur.'); }, 8000);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
