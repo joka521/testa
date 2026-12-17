@@ -17,6 +17,7 @@ const items = [
   { id:'hold',n:'08',title:'Maintenir pour valider',group:'Saisie',desc:'Un geste volontaire pour confirmer une action importante.' },
   { id:'magnetic',n:'09',title:'Bouton magnétique',group:'Pointeur',desc:'Une attraction subtile vers le curseur.' },
   { id:'tilt',n:'10',title:'Inclinaison 3D',group:'3D',desc:'Une carte qui suit tes mouvements en relief.' },
+  { id:'drag',n:'11',title:'Glisser et rebondir',group:'Physique',desc:'Attrape la matière, étire-la et regarde-la reprendre sa place.' },
 ];
 const spring = { type:'spring',stiffness:420,damping:26 };
 
@@ -255,7 +256,7 @@ function Figurine3D(){
 
 function Demo({ item }) {
   const [liked,setLiked]=useState(false),[enabled,setEnabled]=useState(false),[segment,setSegment]=useState('Création'),[query,setQuery]=useState(''),[menu,setMenu]=useState(false),[done,setDone]=useState(false),[holding,setHolding]=useState(false),[confirmed,setConfirmed]=useState(false),[progress,setProgress]=useState(0);
-  const timer=useRef(null);
+  const timer=useRef(null),dragBounds=useRef(null);
   const x=useMotionValue(0),y=useMotionValue(0);
   const sx=useSpring(x,{stiffness:180,damping:14}),sy=useSpring(y,{stiffness:180,damping:14});
   const rotateX=useTransform(sy,[-.5,.5],[10,-10]),rotateY=useTransform(sx,[-.5,.5],[-12,12]);
@@ -276,6 +277,7 @@ function Demo({ item }) {
     {item.id==='hold'&&<button className={'hold-button '+(confirmed?'confirmed':'')} onPointerDown={startHold} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold} onContextMenu={e=>e.preventDefault()}><motion.i animate={{width:progress+'%'}}/><span>{confirmed?<><Check size={15}/> Confirmation réussie</>:holding?'Encore un instant…':'Garder le doigt appuyé pour valider'}</span></button>}
     {item.id==='magnetic'&&<motion.button className="magnetic-button" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();x.set((e.clientX-r.left)/r.width-.5);y.set((e.clientY-r.top)/r.height-.5)}} onPointerLeave={pointerLeave} style={{x:magneticX,y:magneticY}}>Attire-moi <ArrowUpRight size={16}/></motion.button>}
     {item.id==='tilt'&&<motion.div className="tilt-card" onPointerMove={pointerMove} onPointerLeave={pointerLeave} style={{rotateX,rotateY,transformPerspective:650}}><div className="tilt-orb"/><div className="tilt-content"><span>OBJET INTERACTIF</span><b>Bouge pour explorer.</b><small>INCLINAISON 3D · EN DIRECT</small></div></motion.div>}
+    {item.id==='drag'&&<div className="drag-demo-wrap" ref={dragBounds}><div className="drag-hint">ATTRAPE ET DÉPLACE</div><motion.div className="drag-object" drag dragConstraints={dragBounds} dragElastic={.82} dragMomentum dragTransition={{bounceStiffness:520,bounceDamping:13}} whileDrag={{scale:1.13,rotate:8,cursor:'grabbing'}} whileTap={{scale:.96}}><span/><b>DRAG</b></motion.div><div className="drag-floor"/></div>}
   </div>;
 }
 
@@ -287,7 +289,7 @@ function App(){
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><Sparkles size={17}/></span><span>MOUVEMENT<span className="brand-light">LAB</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
-      <section className="hero"><div className="eyebrow"><span className="pulse-dot"/> EXPÉRIENCES INTERACTIVES</div><h1>Les petits détails.<br/><span className="gradient-text">Grandes émotions.</span></h1><p>Explore les matières, les mouvements, les lumières et les interfaces : ici, chaque détail prend vie.</p><div className="hero-meta"><span><Zap size={14}/> 10 expériences</span><span><Code2 size={14}/> DESIGN INTERACTIF</span><span><MousePointer2 size={14}/> À toi de jouer</span></div></section>
+      <section className="hero"><div className="eyebrow"><span className="pulse-dot"/> EXPÉRIENCES INTERACTIVES</div><h1>Les petits détails.<br/><span className="gradient-text">Grandes émotions.</span></h1><p>Explore les matières, les mouvements, les lumières et les interfaces : ici, chaque détail prend vie.</p><div className="hero-meta"><span><Zap size={14}/> 11 expériences</span><span><Code2 size={14}/> DESIGN INTERACTIF</span><span><MousePointer2 size={14}/> À toi de jouer</span></div></section>
       <Studio/><Figurine3D/>
       <section className="capability-showcase">
         <div className="capability-heading"><div><div className="section-kicker">NOTRE UNIVERS CRÉATIF / 06 DOMAINES</div><h2>Imagine.<br/><span>Nous lui donnons vie.</span></h2></div><p>Découvre jusqu’où une interface peut aller : matière, lumière, profondeur, rythme et interactions qui répondent à chacun de tes gestes.</p></div>
