@@ -106,47 +106,25 @@ function Figurine3D(){
       capsule(root,mats.cloth,[s*.55,1.43,0],.135,.49).rotation.z=s*-.16;
       sphere(root,mats.cloth,[s*.61,1.12,.015],[.135,.19,.14]);
       capsule(root,mats.skin,[s*.63,.94,.015],.085,.18);
-      // Main sculptée : poignet, paume charnue, doigts articulés et pouce opposable.
+      // Main stylisée et lisible : silhouette simple, doigts fins et bien séparés.
       const palmX=s*.63;
-      sphere(root,mats.skin,[palmX,.785,.055],[.145,.15,.082]);
-      const fingerX=[-.112,-.038,.038,.112].map(v=>v*s);
-      const fingerLen=[.145,.195,.18,.14];
-      fingerX.forEach((dx,i)=>{
-        const x=palmX+dx;
-        const len=fingerLen[i];
-        const spread=(i===0?-.018:i===3?.018:0)*s;
-        const baseY=.705-len*.22;
-        const midY=baseY-len*.43;
-        const tipY=baseY-len*.88;
-        const proximal=capsule(root,mats.skin,[x,baseY,.078],.025,len*.48);
-        proximal.rotation.z=spread;
-        sphere(root,mats.skin,[x,midY,.08],[.026,.027,.026]);
-        const distal=capsule(root,mats.skin,[x+spread*.3,midY-len*.22,.083],.021,len*.36);
-        distal.rotation.z=spread*.55;
-        sphere(root,mats.skin,[x+spread*.3,tipY,.084],[.022,.025,.022]);
-        // Petit ongle mat, posé sur le dos de chaque doigt.
-        const nail= new THREE.Mesh(new RoundedBoxGeometry(.024,.035,.008,3,.008),mats.skinLight);
-        nail.position.set(x+spread*.3,tipY+.012,.105);
-        nail.rotation.z=spread*.35;
-        root.add(nail);
+      sphere(root,mats.skin,[palmX,.785,.055],[.118,.135,.065]);
+      const fingerOffsets=[-.09,-.03,.03,.09];
+      const fingerLengths=[.125,.17,.155,.12];
+      fingerOffsets.forEach((offset,i)=>{
+        const x=palmX+offset*s;
+        const len=fingerLengths[i];
+        const startY=.705;
+        const endY=startY-len;
+        const radius=i===1?.018:.016;
+        const finger=capsule(root,mats.skin,[x,(startY+endY)/2,.07],radius,Math.max(.035,len-radius*2));
+        finger.rotation.z=s*(i===0?-.10:i===3?.08:0);
+        sphere(root,mats.skin,[x,endY,.07],[radius,radius*1.12,radius]);
       });
-      // Pouce en deux phalanges, écarté de la paume.
-      const thumbBase=capsule(root,mats.skin,[s*.755,.765,.075],.032,.105);
-      thumbBase.rotation.z=s*-.72;
-      sphere(root,mats.skin,[s*.79,.72,.08],[.032,.035,.03]);
-      const thumbTip=capsule(root,mats.skin,[s*.815,.69,.085],.027,.085);
-      thumbTip.rotation.z=s*-.62;
-      sphere(root,mats.skin,[s*.835,.655,.085],[.028,.03,.027]);
-      const thumbNail=new THREE.Mesh(new RoundedBoxGeometry(.026,.034,.008,3,.008),mats.skinLight);
-      thumbNail.position.set(s*.835,.665,.111);
-      root.add(thumbNail);
-      // Plis palmaires fins, légèrement en relief.
-      for(let k=0;k<2;k++){
-        const crease=new THREE.Mesh(new THREE.TorusGeometry(.038,.003,5,20,Math.PI),mats.skinLight);
-        crease.position.set(palmX,.79-k*.04,.13);
-        crease.rotation.set(0,0,Math.PI);
-        root.add(crease);
-      }
+      // Pouce court, écarté naturellement du bord de la paume.
+      const thumb=capsule(root,mats.skin,[s*.755,.755,.07],.023,.095);
+      thumb.rotation.z=s*-.82;
+      sphere(root,mats.skin,[s*.79,.71,.075],[.024,.028,.023]);
       capsule(root,mats.black,[s*.19,.39,0],.17,.57);
       armor(root,mats.black,[s*.19,.09,.04],[.32,.19,.46],.07);
       armor(root,mats.dark,[s*.19,-.015,.09],[.34,.08,.49],.035);
