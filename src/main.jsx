@@ -78,7 +78,7 @@ function Figurine3D(){
     const sphere=(parent,mat,pos,scale,geo)=>{const m=new THREE.Mesh(geo||new THREE.SphereGeometry(1,32,24),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
     const capsule=(parent,mat,pos,r,len)=>{const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,8,16),mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
     // Silhouette humanoïde : plaques d’armure profilées, articulations discrètes et proportions plus naturelles.
-    const armor=(parent,mat,pos,size,r=.09)=>sphere(parent,mat,pos,size,new RoundedBoxGeometry(size[0],size[1],size[2],5,r));
+    const armor=(parent,mat,pos,size,r=.09)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(size[0],size[1],size[2],5,r),mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
     const joint=(pos,scale)=>sphere(root,mats.dark,pos,scale);
     // Bassin et taille
     armor(root,mats.dark,[0,.99,0],[.62,.38,.38],.1);
