@@ -287,6 +287,37 @@ function App(){
   const triggerChaos=()=>{setChaos(false);window.clearTimeout(chaosTimer.current);requestAnimationFrame(()=>setChaos(true));chaosTimer.current=window.setTimeout(()=>setChaos(false),1850)};
   useEffect(()=>()=>window.clearTimeout(chaosTimer.current),[]);
   useEffect(()=>{let timer;const finish=()=>{timer=window.setTimeout(()=>setIntroTear(false),1900)};if(document.readyState==='complete')finish();else window.addEventListener('load',finish,{once:true});const fallback=window.setTimeout(()=>setIntroTear(false),4200);return()=>{window.removeEventListener('load',finish);window.clearTimeout(timer);window.clearTimeout(fallback)}},[]);
+  useEffect(()=>{
+    let context,started=false;
+    const playTear=()=>{
+      if(started||!introTear)return;
+      try{
+        const AudioCtx=window.AudioContext||window.webkitAudioContext;
+        if(!AudioCtx)return;
+        context=context||new AudioCtx();
+        if(context.state!=='running')return;
+        started=true;
+        const duration=2.7, length=Math.floor(context.sampleRate*duration);
+        const buffer=context.createBuffer(1,length,context.sampleRate), data=buffer.getChannelData(0);
+        for(let n=0;n<length;n++){
+          const t=n/context.sampleRate;
+          const envelope=Math.pow(Math.sin(Math.PI*Math.min(1,t/duration)),.65)*(0.55+0.45*Math.sin(t*19));
+          data[n]=(Math.random()*2-1)*envelope*(t<.22?.18:1);
+        }
+        const source=context.createBufferSource(), filter=context.createBiquadFilter(), gain=context.createGain();
+        source.buffer=buffer;filter.type='bandpass';filter.frequency.setValueAtTime(1900,context.currentTime);filter.frequency.exponentialRampToValueAtTime(520,context.currentTime+duration);filter.Q.value=.7;
+        gain.gain.setValueAtTime(.0001,context.currentTime);gain.gain.exponentialRampToValueAtTime(.22,context.currentTime+.18);gain.gain.setValueAtTime(.16,context.currentTime+1.15);gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+duration);
+        source.connect(filter);filter.connect(gain);gain.connect(context.destination);source.start();source.stop(context.currentTime+duration);
+        [0.18,.34,.72,1.08,1.42,1.9,2.2].forEach((at,index)=>{
+          const osc=context.createOscillator(),pop=context.createGain();osc.type='triangle';osc.frequency.setValueAtTime(90+index*17,context.currentTime+at);pop.gain.setValueAtTime(.0001,context.currentTime+at);pop.gain.exponentialRampToValueAtTime(.035,context.currentTime+at+.008);pop.gain.exponentialRampToValueAtTime(.0001,context.currentTime+at+.055);osc.connect(pop);pop.connect(context.destination);osc.start(context.currentTime+at);osc.stop(context.currentTime+at+.06);
+        });
+      }catch(e){}
+    };
+    const tryStart=()=>{try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;context=context||new AudioCtx();context.resume().then(playTear).catch(()=>{})}catch(e){}};
+    tryStart();
+    window.addEventListener('pointerdown',tryStart,{once:true});
+    return()=>{window.removeEventListener('pointerdown',tryStart);if(context&&context.state!=='closed')context.close().catch(()=>{})};
+  },[introTear]);
   const reduced=useReducedMotion(),groups=['Tout',...new Set(items.map(i=>i.group))];
   const visible=items.filter(i=>(filter==='Tout'||i.group===filter)&&(i.title+i.desc+i.group).toLowerCase().includes(search.toLowerCase()));
   return <div className={(dark?'app dark':'app light')+(chaos?' chaos-burst':'')}>
