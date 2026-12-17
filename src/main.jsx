@@ -72,10 +72,13 @@ function Figurine3D(){
       metal:new THREE.MeshStandardMaterial({color:'#c6d3e6',metalness:.82,roughness:.22}),
       dark:new THREE.MeshStandardMaterial({color:'#202b40',metalness:.55,roughness:.32}),
       glow:new THREE.MeshStandardMaterial({color:'#67e6db',metalness:.45,roughness:.25,emissive:'#145d5a',emissiveIntensity:1.1}),
-      skin:new THREE.MeshStandardMaterial({color:'#bd8269',metalness:0,roughness:.72}),
-      hair:new THREE.MeshStandardMaterial({color:'#171311',metalness:0,roughness:.88}),
-      beard:new THREE.MeshStandardMaterial({color:'#211a18',metalness:0,roughness:.92}),
-      cloth:new THREE.MeshStandardMaterial({color:'#171d2a',metalness:.12,roughness:.82}),
+      skin:new THREE.MeshStandardMaterial({color:'#c58b72',metalness:0,roughness:.84}),
+      skinLight:new THREE.MeshStandardMaterial({color:'#d49b80',metalness:0,roughness:.86}),
+      hair:new THREE.MeshStandardMaterial({color:'#171311',metalness:0,roughness:.96}),
+      hairLight:new THREE.MeshStandardMaterial({color:'#302522',metalness:0,roughness:.9}),
+      beard:new THREE.MeshStandardMaterial({color:'#211a18',metalness:0,roughness:1}),
+      beardLight:new THREE.MeshStandardMaterial({color:'#392a25',metalness:0,roughness:1}),
+      cloth:new THREE.MeshStandardMaterial({color:'#171d2a',metalness:0,roughness:.96}),
       black:new THREE.MeshStandardMaterial({color:'#101827',metalness:.18,roughness:.58})
     };
     const sphere=(parent,mat,pos,scale,geo)=>{const m=new THREE.Mesh(geo||new THREE.SphereGeometry(1,32,24),mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
@@ -128,6 +131,40 @@ function Figurine3D(){
     sphere(root,mats.beard,[0,1.91,.22],[.245,.15,.19]);
     sphere(root,mats.black,[0,2.105,.367],[.075,.014,.012]);
     sphere(root,mats.dark,[0,1.48,.253],[.075,.075,.025]);
+    for(const s of [-1,1]){
+      sphere(root,mats.skinLight,[s*.22,2.18,.285],[.105,.075,.055]);
+      sphere(root,mats.skin,[s*.145,2.285,.326],[.065,.025,.02]);
+      sphere(root,mats.beardLight,[s*.045,2.145,.355],[.055,.035,.025]);
+    }
+    sphere(root,mats.skinLight,[0,2.19,.365],[.045,.025,.025]);
+    // Micro-relief de barbe.
+    for(let i=0;i<95;i++){
+      const side=i%2===0?-1:1,t=((i*37)%97)/97;
+      const x=side*(.08+t*.245),y=2.16-t*.29+Math.sin(i*2.4)*.018,z=.31-Math.abs(x)*.24;
+      const dot=sphere(root,i%4===0?mats.beardLight:mats.beard,[x,y,z],[.009,.022,.008]);
+      dot.rotation.z=side*(.18+((i*13)%10)*.025);
+    }
+    // Mèches individuelles dans la coiffure.
+    for(let i=0;i<26;i++){
+      const x=-.32+(i%13)*.053,z=.12+Math.floor(i/13)*-.16;
+      const curve=new THREE.CatmullRomCurve3([
+        new THREE.Vector3(x,2.66,z),
+        new THREE.Vector3(x*.96,2.75,z+.025),
+        new THREE.Vector3(x*.82,2.83+Math.sin(i*1.9)*.025,z-.025)
+      ]);
+      root.add(new THREE.Mesh(new THREE.TubeGeometry(curve,8,.008,5,false),i%4===0?mats.hairLight:mats.hair));
+    }
+    // Coutures et plis subtils du sweat.
+    const seam=(points,r=.009,mat=mats.black)=>{
+      const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+      root.add(new THREE.Mesh(new THREE.TubeGeometry(curve,16,r,5,false),mat));
+    };
+    seam([[-.39,1.77,.19],[-.3,1.62,.24],[-.24,1.42,.25],[-.2,1.25,.23]],.012,mats.black);
+    seam([[.39,1.77,.19],[.3,1.62,.24],[.24,1.42,.25],[.2,1.25,.23]],.012,mats.black);
+    seam([[-.18,1.83,.21],[0,1.78,.245],[.18,1.83,.21]],.008,mats.dark);
+    seam([[-.42,1.3,.16],[-.3,1.24,.2],[-.2,1.2,.22]],.008,mats.dark);
+    seam([[.42,1.3,.16],[.3,1.24,.2],[.2,1.2,.22]],.008,mats.dark);
+
     // Display plinth and ground
     const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.8,.88,.18,64),mats.dark);plinth.position.y=-.04;plinth.castShadow=true;plinth.receiveShadow=true;scene.add(plinth);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(.79,.018,8,80),mats.glow);ring.rotation.x=Math.PI/2;ring.position.y=.055;scene.add(ring);
