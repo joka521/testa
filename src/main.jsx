@@ -286,7 +286,7 @@ function App(){
   const chaosTimer=useRef(null);
   const triggerChaos=()=>{setChaos(false);window.clearTimeout(chaosTimer.current);requestAnimationFrame(()=>setChaos(true));chaosTimer.current=window.setTimeout(()=>setChaos(false),1850)};
   useEffect(()=>()=>window.clearTimeout(chaosTimer.current),[]);
-  useEffect(()=>{let timer;const finish=()=>{timer=window.setTimeout(()=>setIntroTear(false),4050)};if(document.readyState==='complete')finish();else window.addEventListener('load',finish,{once:true});const fallback=window.setTimeout(()=>setIntroTear(false),6000);return()=>{window.removeEventListener('load',finish);window.clearTimeout(timer);window.clearTimeout(fallback)}},[]);
+  useEffect(()=>{let timer;const finish=()=>{timer=window.setTimeout(()=>setIntroTear(false),3500)};if(document.readyState==='complete')finish();else window.addEventListener('load',finish,{once:true});const fallback=window.setTimeout(()=>setIntroTear(false),5200);return()=>{window.removeEventListener('load',finish);window.clearTimeout(timer);window.clearTimeout(fallback)}},[]);
   useEffect(()=>{
     let context,started=false;
     const playTear=()=>{
