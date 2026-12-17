@@ -254,3 +254,113 @@
  .notebook-notes{grid-template-columns:1fr;gap:12px}
  .notebook-notes p{font-size:11px}
 }
+
+
+/* JOKA LAB — mobile-first polish */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+button,input{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+@media(max-width:700px){
+  html,body,#root{width:100%;min-width:320px}
+  .app{overflow-x:hidden}
+  .topbar,main,.footer{width:calc(100% - 28px);max-width:100%}
+  .topbar{height:64px;gap:8px}
+  .brand{gap:7px;font-size:10px;white-space:nowrap}
+  .brand-mark{width:30px;height:30px;flex:0 0 30px}
+  .brand-monogram{font-size:17px}
+  .main-nav{gap:2px;margin-left:auto}
+  .main-nav button{padding:9px 8px;font-size:9px;white-space:nowrap}
+  .top-actions{gap:5px}
+  .theme-button{width:34px;height:34px;flex:0 0 34px}
+  main{min-height:0}
+  .hero-signature{padding:43px 0 38px;gap:18px}
+  .hero-signature h1{font-size:clamp(54px,15.5vw,76px);line-height:.88;overflow-wrap:normal}
+  .hero-signature>div>p{font-size:13px;line-height:1.7;max-width:100%}
+  .hero-meta{gap:10px 15px;line-height:1.5}
+  .hero-signature-line{font-size:7px;letter-spacing:.07em;margin-top:25px;flex-wrap:wrap}
+  .hero-art{height:265px;width:min(100%,340px);margin:0 auto}
+  .hero-art-paper{inset:12px 17px 22px 9px}
+  .paper-big{font-size:clamp(62px,18vw,75px);top:94px;left:18px}
+  .paper-scribble{font-size:76px;right:18px;top:100px}
+  .paper-note{font-size:10px}
+  .hero-art-caption{font-size:9px}
+  .hero-art-index{font-size:7px}
+  .studio-v4{padding:15px;margin-bottom:42px}
+  .studio-v4 .studio-heading{gap:10px;align-items:flex-start}
+  .studio-v4 .studio-heading h2{font-size:clamp(23px,7vw,29px);line-height:1.05}
+  .studio-heading p{font-size:11px;max-width:32ch}
+  .studio-live{font-size:8px;padding:6px 8px}
+  .lab-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+  .lab-scene{min-height:265px;border-radius:4px}
+  .lab-core{width:112px;height:112px}
+  .lab-orbit.orbit-one{width:185px;height:185px}
+  .lab-orbit.orbit-two{width:215px;height:130px}
+  .lab-scene-caption{left:10px;right:10px;bottom:11px;gap:8px;font-size:7px;letter-spacing:.06em}
+  .lab-scene-caption b{font-size:9px;text-align:right}
+  .lab-console{padding:13px;gap:12px}
+  .preset-list{grid-template-columns:1fr}
+  .preset-list button{min-height:54px;padding:9px}
+  .preset-list button small{font-size:9px}
+  .console-power{margin-top:0}
+  .lab-reset{min-height:38px}
+  .figurine-heading h2{font-size:clamp(28px,8vw,36px);line-height:1.02}
+  .figurine-heading p{font-size:11px;line-height:1.65}
+  .figurine-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+  .real-3d-stage{min-height:360px;height: min(112vw,420px);border-radius:4px}
+  .fig-stage-label{left:10px;right:10px;bottom:11px;font-size:7px;letter-spacing:.07em;gap:8px}
+  .figurine-controls{padding:14px}
+  .fig-finishes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fig-finishes button{min-height:66px;font-size:8px;letter-spacing:.06em}
+  .fig-finishes i{width:23px;height:23px}
+  .notebook-section{margin:0 1px 45px;padding:20px 16px;transform:rotate(-.2deg)}
+  .notebook-heading,.notebook-foot{font-size:7px;letter-spacing:.07em}
+  .notebook-section h2{font-size:clamp(43px,13vw,54px);line-height:.9}
+  .notebook-notes{gap:10px}
+  .notebook-notes p{font-size:12px;line-height:1.55;padding-top:9px}
+  .library{padding-bottom:50px}
+  .library-head{gap:13px}
+  .library-head h2{font-size:21px;line-height:1.15}
+  .filter-search{height:44px}
+  .filter-search input{font-size:13px}
+  .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 1px 8px;margin:14px -1px 12px}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto;min-height:36px;padding:8px 12px;font-size:10px}
+  .demo-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+  .demo-card{min-height:210px;padding:16px;border-radius:3px}
+  .card-title h3{font-size:16px}
+  .card-title p{font-size:11px;max-width:42ch}
+  .demo-stage{min-height:112px}
+  .segments button{padding:10px 12px;font-size:11px}
+  .search-demo{width:100%;height:46px}
+  .search-demo input{font-size:13px}
+  .hold-button{width:min(100%,280px);min-height:46px;padding:0 10px}
+  .principles-page{padding:48px 0 65px}
+  .principles-page h1{font-size:clamp(52px,15vw,72px)}
+  .principles-intro{font-size:13px;line-height:1.7}
+  .principle-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .principle-card{padding:18px}
+  .principle-card h3{margin:11px 0 6px}
+  .principle-card p{font-size:12px}
+  .back-button{min-height:44px}
+  .footer{min-height:65px;padding:15px 0;gap:8px;font-size:7px;letter-spacing:.06em}
+  .footer span{max-width:48%}
+}
+@media(max-width:380px){
+  .topbar,main,.footer{width:calc(100% - 22px)}
+  .brand{font-size:9px;gap:5px}
+  .brand-mark{width:27px;height:27px;flex-basis:27px}
+  .main-nav button{padding:8px 6px;font-size:8px}
+  .theme-button{width:31px;height:31px;flex-basis:31px}
+  .hero-signature h1{font-size:clamp(50px,15vw,62px)}
+  .hero-art{height:238px}
+  .paper-big{font-size:60px}
+  .lab-scene{min-height:235px}
+  .real-3d-stage{min-height:330px}
+  .notebook-heading,.notebook-foot{font-size:6px}
+  .footer{font-size:6px}
+}
+@media(hover:none){
+  .demo-card:hover .card-arrow{transform:none}
+  .filters button:hover,.main-nav button:hover,.theme-button:hover{background:initial}
+  button{touch-action:manipulation}
+}
