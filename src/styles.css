@@ -374,3 +374,31 @@ button{-webkit-tap-highlight-color:transparent}
  .magnetic-wrap .magnetic-button{transform:none!important}
  .magnetic-wrap{height:100px}
 }
+
+
+/* JOKA LAB — titre qui éclate & bouton chaos */
+.title-explosion{display:inline-block;cursor:pointer}
+.title-word{display:inline-flex;white-space:pre}
+.title-letter{display:inline-block;transform-origin:50% 65%;will-change:transform,opacity}
+.hero-chaos-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px}
+.chaos-button{display:inline-flex;align-items:center;gap:9px;min-height:43px;padding:0 15px;background:#24221d;color:#f4efe4;border:1px solid #24221d;font:900 10px 'DM Mono';letter-spacing:.07em;box-shadow:3px 3px 0 #e34f2c;transform:rotate(-1.5deg);transition:transform .18s ease,box-shadow .18s ease}
+.chaos-button svg{color:#b8d72e}
+.chaos-button span{font-size:17px;margin-left:4px}
+.chaos-button:hover{transform:translate(2px,-2px) rotate(1deg);box-shadow:5px 5px 0 #e34f2c}
+.chaos-button:active{transform:translate(3px,3px) rotate(0);box-shadow:0 0 0 #e34f2c}
+.title-replay{border:0;border-bottom:1px solid #b8ad99;background:transparent;color:#847b6d;padding:7px 0;font:8px 'DM Mono';letter-spacing:.08em}
+.chaos-burst .hero-art-paper{animation:chaos-paper .85s cubic-bezier(.2,.8,.2,1) both}
+.chaos-burst .hero-art-caption{animation:chaos-caption .8s ease both}
+.chaos-burst .notebook-section{animation:chaos-notebook .9s cubic-bezier(.2,.8,.2,1) both}
+.chaos-burst .studio,.chaos-burst .figurine-section{animation:chaos-jolt .72s ease both}
+.chaos-burst .demo-card{animation:chaos-card .75s cubic-bezier(.2,.8,.2,1) both}
+.chaos-burst .demo-card:nth-child(3n+1){animation-delay:.04s}
+.chaos-burst .demo-card:nth-child(3n+2){animation-delay:.1s}
+.chaos-burst .demo-card:nth-child(3n){animation-delay:.16s}
+@keyframes chaos-paper{0%{transform:rotate(-4deg) translate(0,0) scale(1)}22%{transform:rotate(8deg) translate(12px,-17px) scale(1.06)}48%{transform:rotate(-9deg) translate(-9px,9px) scale(.96)}72%{transform:rotate(5deg) translate(5px,-5px)}100%{transform:rotate(-4deg) translate(0,0) scale(1)}}
+@keyframes chaos-caption{0%,100%{transform:rotate(-4deg) translateX(0)}35%{transform:rotate(4deg) translateX(12px)}65%{transform:rotate(-7deg) translateX(-8px)}}
+@keyframes chaos-notebook{0%,100%{transform:rotate(-.2deg) translateY(0)}30%{transform:rotate(1.4deg) translateY(-12px)}65%{transform:rotate(-1deg) translateY(5px)}}
+@keyframes chaos-jolt{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-7px) rotate(-.5deg)}45%{transform:translateX(8px) rotate(.6deg)}70%{transform:translateX(-3px)}}
+@keyframes chaos-card{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-9px) rotate(-1deg)}60%{transform:translateY(4px) rotate(.6deg)}}
+@media(max-width:700px){.hero-chaos-row{gap:11px;margin-top:17px}.chaos-button{min-height:42px;padding:0 11px;font-size:9px}.title-replay{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.chaos-burst *{animation:none!important}.title-letter{transition:none!important}}
