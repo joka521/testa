@@ -402,3 +402,16 @@ button{-webkit-tap-highlight-color:transparent}
 @keyframes chaos-card{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-9px) rotate(-1deg)}60%{transform:translateY(4px) rotate(.6deg)}}
 @media(max-width:700px){.hero-chaos-row{gap:11px;margin-top:17px}.chaos-button{min-height:42px;padding:0 11px;font-size:9px}.title-replay{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.chaos-burst *{animation:none!important}.title-letter{transition:none!important}}
+
+
+/* Ouverture du Joka Lab — déchirure de papier au lancement */
+.intro-tear{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;background:transparent}
+.tear-top,.tear-bottom{position:absolute;left:0;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;background-color:#e9e3d5;color:#24221d;background-image:radial-gradient(#393328 0.6px,transparent .6px);background-size:5px 5px}
+.tear-top{top:0;height:53%;clip-path:polygon(0 0,100% 0,100% 91%,94% 96%,88% 91%,82% 100%,75% 93%,68% 98%,61% 91%,54% 100%,47% 93%,40% 99%,33% 91%,26% 98%,19% 92%,12% 100%,6% 93%,0 98%);animation:tear-open-top 1.35s cubic-bezier(.72,0,.24,1) forwards}
+.tear-bottom{top:47%;height:53%;justify-content:flex-end;padding-bottom:30px;clip-path:polygon(0 2%,6% 0,12% 8%,19% 0,26% 7%,33% 0,40% 9%,47% 1%,54% 9%,61% 0,68% 8%,75% 0,82% 9%,88% 1%,94% 8%,100% 0,100% 100%,0 100%);animation:tear-open-bottom 1.35s cubic-bezier(.72,0,.24,1) forwards}
+.tear-stamp{font:900 clamp(42px,10vw,90px)/.85 'DM Mono';letter-spacing:-.13em;color:#e34f2c;transform:rotate(-5deg);text-shadow:3px 3px 0 #24221d}
+.tear-top b{margin-top:22px;font:9px 'DM Mono';letter-spacing:.18em}
+.tear-bottom span{font:8px 'DM Mono';letter-spacing:.16em;color:#847b6d}
+@keyframes tear-open-top{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(1.5%) rotate(-.5deg)}100%{transform:translateY(-110%) rotate(-2deg)}}
+@keyframes tear-open-bottom{0%{transform:translateY(0) rotate(0)}12%{transform:translateY(-1.5%) rotate(.5deg)}100%{transform:translateY(110%) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.tear-top,.tear-bottom{animation-duration:.01ms}}
