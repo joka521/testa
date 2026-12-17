@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Check, Code2, Heart, Layers3, Menu, Moon, MousePointer2, Search, Sparkles, Sun, X, Zap } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Check, Code2, Copy, Heart, Layers3, Menu, Moon, MousePointer2, Search, SlidersHorizontal, Sparkles, Sun, X, Zap, RotateCcw } from 'lucide-react';
 import './styles.css';
 
 const items = [
@@ -17,6 +17,39 @@ const items = [
   { id:'tilt',n:'10',title:'Velocity tilt',group:'3D',desc:'Une carte qui réagit à la direction du mouvement.' },
 ];
 const spring = { type:'spring',stiffness:420,damping:26 };
+
+function Studio(){
+  const [stiffness,setStiffness]=useState(320),[damping,setDamping]=useState(18),[scale,setScale]=useState(1.18),[rotation,setRotation]=useState(12),[color,setColor]=useState('blue'),[playing,setPlaying]=useState(false),[copied,setCopied]=useState(false);
+  const colors={blue:['#83a7ff','#526fe0'],mint:['#83e5dc','#168f8b'],pink:['#ff9abd','#d64f8b'],amber:['#ffd18a','#dc8b37']};
+  const code=`const spring = { type: 'spring', stiffness: ${stiffness}, damping: ${damping} };
+
+<motion.div
+  whileHover={{ scale: ${scale}, rotate: ${rotation} }}
+  whileTap={{ scale: 0.94 }}
+  transition={spring}
+/>`;
+  const replay=()=>{setPlaying(false);requestAnimationFrame(()=>setPlaying(true))};
+  const copy=async()=>{try{await navigator.clipboard.writeText(code);setCopied(true);setTimeout(()=>setCopied(false),1600)}catch{setCopied(false)}};
+  return <section className="studio">
+    <div className="studio-heading"><div><div className="section-kicker"><SlidersHorizontal size={12}/> INTERACTIVE EDITOR</div><h2>Motion <span>Studio</span></h2><p>Façonne ton animation. Le résultat et le code évoluent en direct.</p></div><span className="studio-live"><i/> LIVE PREVIEW</span></div>
+    <div className="studio-layout">
+      <div className="studio-preview" style={{'--studio-a':colors[color][0],'--studio-b':colors[color][1]}}>
+        <div className="preview-grid"/>
+        <motion.button key={playing?'replay':'idle'} className="studio-object" onClick={replay} animate={playing?{scale:[1,scale,.94,1],rotate:[0,rotation,-rotation/2,0],borderRadius:['24px','42%','24px']}:{scale:1,rotate:0,borderRadius:24}} transition={{type:'spring',stiffness,damping,duration:1.15}} whileHover={{scale:scale*.96}} whileTap={{scale:.9}} aria-label="Rejouer l’animation"><Sparkles size={31}/></motion.button>
+        <span className="preview-hint">CLIQUE POUR REJOUER</span>
+      </div>
+      <div className="studio-controls">
+        <div className="control-row"><label>Stiffness <b>{stiffness}</b></label><input type="range" min="80" max="700" step="10" value={stiffness} onChange={e=>setStiffness(+e.target.value)}/></div>
+        <div className="control-row"><label>Damping <b>{damping}</b></label><input type="range" min="5" max="50" value={damping} onChange={e=>setDamping(+e.target.value)}/></div>
+        <div className="control-row"><label>Scale <b>{scale.toFixed(2)}×</b></label><input type="range" min="1.02" max="1.5" step=".01" value={scale} onChange={e=>setScale(+e.target.value)}/></div>
+        <div className="control-row"><label>Rotation <b>{rotation}°</b></label><input type="range" min="0" max="35" value={rotation} onChange={e=>setRotation(+e.target.value)}/></div>
+        <div className="control-row color-control"><label>Accent</label><div className="swatches">{Object.keys(colors).map(c=><button key={c} className={color===c?'active':''} style={{'--swatch':colors[c][0]}} onClick={()=>setColor(c)} aria-label={c}/>)}</div></div>
+        <button className="reset-control" onClick={()=>{setStiffness(320);setDamping(18);setScale(1.18);setRotation(12);setColor('blue')}}><RotateCcw size={13}/> Réinitialiser</button>
+      </div>
+    </div>
+    <div className="code-panel"><div className="code-head"><span><Code2 size={14}/> FRAMER MOTION / JSX</span><button onClick={copy}><Copy size={13}/>{copied?'Copié !':'Copier le code'}</button></div><pre><code>{code}</code></pre></div>
+  </section>;
+}
 
 function Demo({ item }) {
   const [liked,setLiked]=useState(false),[enabled,setEnabled]=useState(false),[segment,setSegment]=useState('Design'),[query,setQuery]=useState(''),[menu,setMenu]=useState(false),[done,setDone]=useState(false),[holding,setHolding]=useState(false),[confirmed,setConfirmed]=useState(false),[progress,setProgress]=useState(0);
@@ -50,9 +83,10 @@ function App(){
   const visible=items.filter(i=>(filter==='Tout'||i.group===filter)&&(i.title+i.desc+i.group).toLowerCase().includes(search.toLowerCase()));
   return <div className={dark?'app dark':'app light'}>
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
-    <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><Sparkles size={17}/></span><span>MOTION<span className="brand-light">LAB</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Playground</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 2.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
+    <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><Sparkles size={17}/></span><span>MOTION<span className="brand-light">LAB</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Playground</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
       <section className="hero"><div className="eyebrow"><span className="pulse-dot"/> MICRO-INTERACTIONS PLAYGROUND</div><h1>Small details.<br/><span className="gradient-text">Big feelings.</span></h1><p>Dix expériences pour donner du caractère à une interface. Clique, survole, maintiens — chaque composant est vivant.</p><div className="hero-meta"><span><Zap size={14}/> 10 interactions</span><span><Code2 size={14}/> React + Framer Motion</span><span><MousePointer2 size={14}/> À toi de jouer</span></div></section>
+      <Studio/>
       <section className="library"><div className="library-head"><div><div className="section-kicker">THE PLAYGROUND</div><h2>Explore les interactions <span>({visible.length.toString().padStart(2,'0')})</span></h2></div><label className="filter-search"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Filtrer les démos…"/>{search&&<button onClick={()=>setSearch('')}><X size={13}/></button>}</label></div>
       <div className="filters">{groups.map(g=><button key={g} className={filter===g?'chosen':''} onClick={()=>setFilter(g)}>{g}</button>)}</div>
       <motion.div layout className="demo-grid">{visible.map(item=><motion.article layout key={item.id} className="demo-card" initial={reduced?false:{opacity:0,y:15}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:.96}} transition={{duration:.25}}><div className="card-top"><span className="card-number">{item.n} / {item.group.toUpperCase()}</span><ArrowDownRight size={16} className="card-arrow"/></div><div className="card-title"><h3>{item.title}</h3><p>{item.desc}</p></div><Demo item={item}/></motion.article>)}</motion.div>
