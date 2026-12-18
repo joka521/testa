@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Des sites web clairs et efficaces pour aider les artisans et petites entreprises à recevoir plus de demandes de devis.">
+  <title>Atelier Visible — Votre activité mérite d'être trouvée</title>
+  <style>
+    :root{--ink:#101820;--muted:#64717b;--paper:#f5f7f6;--white:#fff;--lime:#c8f169;--line:#dfe6e2;--blue:#dce9e8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em;font-size:20px}.mark{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center;font-size:17px}
+    .navlinks{display:flex;gap:28px;color:#52616b;font-size:14px}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 19px;font-weight:750;font-size:14px;background:var(--ink);color:white;border:1px solid var(--ink);transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);opacity:.9}
+    .hero{padding:74px 0 86px;background:var(--ink);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(200,241,105,.17),transparent 68%);right:-100px;top:-180px;pointer-events:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+    h1{font-size:clamp(44px,7vw,76px);line-height:.99;letter-spacing:-.065em;max-width:780px;margin:24px 0}.hero p{font-size:18px;color:#c6d0d4;max-width:590px;margin:0 0 30px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn-lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}.btn-ghost{background:transparent;border-color:#53616a;color:white}
+    .hero-note{margin-top:34px;color:#9daab0;font-size:12px}.hero-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:end}.proof{position:relative;z-index:1;border:1px solid #39464d;background:#17232b;border-radius:20px;padding:24px}.proof strong{display:block;font-size:30px;letter-spacing:-.05em;color:var(--lime)}.proof span{font-size:13px;color:#bdc8cc}
+    section{padding:82px 0}.section-head{max-width:650px;margin-bottom:38px}.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:850;color:#718078}.section-head h2{font-size:clamp(32px,4.5vw,48px);line-height:1.04;letter-spacing:-.055em;margin:13px 0}.section-head p{color:var(--muted);font-size:16px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:25px}.icon{width:42px;height:42px;border-radius:13px;background:var(--blue);display:grid;place-items:center;font-size:19px;margin-bottom:22px}.card h3{font-size:19px;letter-spacing:-.03em;margin:0 0 9px}.card p{color:var(--muted);font-size:14px;margin:0}
+    .split{background:#e9efec}.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.steps{display:grid;gap:20px}.step{display:grid;grid-template-columns:38px 1fr;gap:14px}.num{width:34px;height:34px;border:1px solid #bdc9c2;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}.step h3{font-size:16px;margin:2px 0 4px}.step p{font-size:14px;color:var(--muted);margin:0}.mock{background:var(--ink);color:white;padding:28px;border-radius:22px;box-shadow:0 22px 60px #17232b20}.mock-top{display:flex;justify-content:space-between;color:#aebdc1;font-size:11px;border-bottom:1px solid #3b484e;padding-bottom:18px}.mock h3{font-size:32px;line-height:1.05;letter-spacing:-.05em;margin:28px 0 12px}.mock p{font-size:13px;color:#b8c4c8}.mock-bar{height:8px;background:#35444b;border-radius:10px;margin-top:25px;overflow:hidden}.mock-bar i{display:block;width:78%;height:100%;background:var(--lime);border-radius:10px}
+    .pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:850px}.price-card{background:white;border:1px solid var(--line);border-radius:20px;padding:28px}.price-card.featured{background:var(--ink);color:white;border-color:var(--ink)}.price-label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#7d8b83}.featured .price-label{color:var(--lime)}.price{font-size:46px;letter-spacing:-.06em;font-weight:850;margin:10px 0 0}.price small{font-size:14px;letter-spacing:0;font-weight:500;color:var(--muted)}.featured .price small{color:#b8c4c8}.price-desc{font-size:14px;color:var(--muted);min-height:44px}.featured .price-desc{color:#b8c4c8}.ticks{padding:0;list-style:none;display:grid;gap:10px;margin:22px 0 26px;font-size:14px}.ticks li:before{content:"✓";color:#6b9b21;font-weight:900;margin-right:9px}.featured .ticks li:before{color:var(--lime)}
+    .faq{max-width:760px}.faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted);font-size:14px;margin:10px 0 0}
+    .contact{background:var(--lime);padding:72px 0}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}.contact h2{font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:-.06em;margin:12px 0}.contact p{color:#46533a}.form{background:white;padding:24px;border-radius:18px;display:grid;gap:12px}.form label{font-size:12px;font-weight:750}.form input,.form textarea,.form select{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;font:inherit;font-size:14px;background:#fbfcfb}.form textarea{min-height:90px;resize:vertical}.form .btn{cursor:pointer;width:100%}.fine{font-size:11px;color:#718078}
+    footer{background:var(--ink);color:#aebbc0;padding:28px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
+    @media(max-width:760px){.navlinks{display:none}.hero{padding:55px 0 65px}.hero-grid,.split-grid,.contact-grid{grid-template-columns:1fr}.proof{max-width:320px}.cards{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}.split-grid{gap:35px}section{padding:62px 0}.contact-grid{gap:25px}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#"><span class="mark">A</span> atelier visible</a>
+    <nav class="navlinks"><a href="#offre">L'offre</a><a href="#methode">La méthode</a><a href="#tarifs">Tarifs</a><a href="../">Retour au labo TESTA ↗</a></nav>
+    <a class="nav-cta" href="#contact">Parler de mon projet ↗</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Pour entreprises de nettoyage & conciergeries</div>
+          <h1>Vos prestations méritent de recevoir plus de demandes.</h1>
+          <p>Un site pensé pour les sociétés de ménage, le nettoyage Airbnb et les conciergeries : présentez vos prestations et facilitez les demandes de devis, 24h/24.</p>
+          <div class="hero-actions"><a class="btn btn-lime" href="#contact">Demander mon diagnostic gratuit ↗</a><a class="btn btn-ghost" href="#offre">Découvrir l'offre</a><a class="btn btn-ghost" href="demo-nettoyage.html">Voir une démo ↗</a></div>
+          <div class="hero-note">Un interlocuteur unique · Une offre claire · Un lancement rapide</div>
+        </div>
+        <aside class="proof"><strong>7 jours</strong><span>Objectif de livraison après réception de vos contenus et validation du périmètre.</span></aside>
+      </div>
+    </section>
+    <section id="offre">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Une présence utile, pas juste jolie</div><h2>Un parcours simple pour convertir les recherches locales en demandes qualifiées.</h2><p>On construit un parcours simple : comprendre votre activité, vous faire confiance, puis vous contacter.</p></div>
+        <div class="cards">
+          <article class="card"><div class="icon">⌘</div><h3>Une vitrine spécialisée</h3><p>Un site mobile qui présente vos prestations : ménage Airbnb, remise en état, nettoyage ponctuel ou régulier et zones desservies.</p></article>
+          <article class="card"><div class="icon">↗</div><h3>Des demandes mieux cadrées</h3><p>Un formulaire adapté aux demandes de ménage : type de logement, surface, fréquence, localisation et coordonnées.</p></article>
+          <article class="card"><div class="icon">◎</div><h3>Une présence locale</h3><p>Une présence locale cohérente : services, secteurs desservis, photos autorisées et liens vers votre fiche Google.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="split" id="methode">
+      <div class="wrap split-grid">
+        <div><div class="section-head"><div class="kicker">Simple et cadré</div><h2>De votre idée à votre site, sans perdre des semaines.</h2><p>Un processus court, avec des étapes et un périmètre définis dès le départ.</p></div>
+          <div class="steps">
+            <div class="step"><span class="num">01</span><div><h3>On fait le point</h3><p>Vos prestations, vos zones, vos types de clients et les demandes que vous souhaitez recevoir.</p></div></div>
+            <div class="step"><span class="num">02</span><div><h3>On construit</h3><p>Structure, textes, design et formulaire. Vous validez avant la mise en ligne.</p></div></div>
+            <div class="step"><span class="num">03</span><div><h3>On met en ligne</h3><p>Connexion du domaine, vérifications mobiles et prise en main pour vous rendre autonome.</p></div></div>
+          </div>
+        </div>
+        <div class="mock"><div class="mock-top"><span>APERÇU DE PROJET</span><span>01 / 03</span></div><h3>Un site qui donne envie de vous appeler.</h3><p>Vos prestations. Votre secteur. Vos réalisations. Et un moyen évident de demander un devis.</p><div class="mock-bar"><i></i></div><p style="font-size:11px;margin-top:9px">Exemple de structure — contenu personnalisé pour chaque entreprise.</p></div>
+      </div>
+    </section>
+    <section id="tarifs">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Des prix sans surprise</div><h2>Un démarrage accessible. Un suivi si vous en avez besoin.</h2><p>Le périmètre exact, les délais et les frais éventuels sont confirmés par écrit avant tout paiement.</p></div>
+        <div class="pricing">
+          <article class="price-card featured"><div class="price-label">Pack lancement</div><div class="price">490 €</div><p class="price-desc">Paiement unique pour la création du site vitrine essentiel.</p><ul class="ticks"><li>Site vitrine spécialisé jusqu'à 5 sections</li><li>Version mobile et ordinateur</li><li>Formulaire de demande de devis adapté au nettoyage</li><li>Liens appel et WhatsApp</li><li>Mise en ligne et prise en main</li></ul><a class="btn btn-lime" href="#contact">Parler du pack lancement ↗</a></article>
+          <article class="price-card"><div class="price-label">Suivi essentiel</div><div class="price">39 € <small>/ mois</small></div><p class="price-desc">Option après livraison, sans engagement annuel.</p><ul class="ticks"><li>Petites mises à jour de prestations et secteurs</li><li>Vérification périodique des liens</li><li>Assistance par e-mail</li><li>Suivi technique de base</li><li>Compte-rendu des interventions</li></ul><a class="btn" href="#contact">Demander les détails ↗</a></article>
+        </div>
+        <p class="fine" style="margin-top:18px">Prix de lancement indicatifs, à confirmer selon le besoin. Nom de domaine, hébergement, outils tiers, rédaction ou fonctionnalités spécifiques peuvent faire l'objet de frais distincts, annoncés avant accord.</p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Questions fréquentes</div><h2>Les réponses avant de se lancer.</h2></div>
+        <div class="faq">
+          <details><summary>Est-ce que vous garantissez de nouveaux clients ?</summary><p>Non. Un site facilite la présentation de votre activité et la prise de contact, mais aucun résultat commercial ni classement Google ne peut être garanti.</p></details>
+          <details><summary>Dois-je déjà avoir un nom de domaine ?</summary><p>Non. Nous pouvons vous conseiller sur le choix et la configuration. Le domaine reste acheté et détenu à votre nom.</p></details>
+          <details><summary>Que dois-je fournir ?</summary><p>Votre logo si disponible, vos coordonnées, vos prestations, vos zones, vos tarifs indicatifs éventuels et des photos que vous êtes autorisé à utiliser. Nous pouvons vous aider à structurer les textes.</p></details>
+          <details><summary>Quand le projet commence-t-il ?</summary><p>Après validation écrite du devis, du périmètre, des délais et des modalités de paiement.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div><div class="kicker">Premier échange sans engagement</div><h2>Parlons de votre activité.</h2><p>Décrivez votre besoin. Nous revenons vers vous pour vérifier si l'offre correspond à votre situation et vous proposer la prochaine étape.</p><p><strong>Pas de vente forcée. Pas de promesse irréaliste.</strong></p></div>
+        <form class="form" id="lead-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="c67be486-66df-45a5-866b-1bc5d8ac0fa7">
+          <input type="hidden" name="subject" value="Nouvelle demande — Atelier Visible">
+          <input type="hidden" name="from_name" value="Atelier Visible">
+          <input type="checkbox" name="botcheck" style="display:none">
+          <div><label for="name">Votre nom</label><input id="name" name="name" autocomplete="name" required placeholder="Nom et prénom"></div>
+          <div><label for="company">Votre entreprise</label><input id="company" name="company" autocomplete="organization" placeholder="Nom de l'entreprise"></div>
+          <div><label for="email">Votre e-mail</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="vous@entreprise.fr"></div>
+          <div><label for="need">Votre besoin</label><select id="need" name="need"><option>Créer un site vitrine</option><option>Améliorer mon site actuel</option><option>Optimiser ma présence Google</option><option>Autre besoin</option></select></div>
+          <div><label for="message">Quelques mots sur votre activité</label><textarea id="message" name="message" placeholder="Votre métier, votre ville, votre objectif…"></textarea></div>
+          <button class="btn" type="submit">Envoyer ma demande ↗</button>
+          <p class="fine">Votre demande sera transmise à Atelier Visible par un service tiers de formulaire. Évitez d’y inscrire des données sensibles. La politique de confidentialité doit être publiée avant toute prospection commerciale.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span><strong>atelier visible</strong> — Les entreprises de nettoyage, mieux présentées.</span><span>Mentions légales et politique de confidentialité à compléter avant commercialisation.</span></div></footer>
+
+</body>
+</html>
