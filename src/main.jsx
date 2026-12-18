@@ -301,6 +301,42 @@ function Demo({ item }) {
   </div>;
 }
 
+
+function BusinessShowcase(){
+  return <section className="business-showcase" id="business-showcase">
+    <style>{`
+      .business-showcase{position:relative;padding:100px max(24px,calc((100% - 1120px)/2));background:linear-gradient(145deg,#101820,#17252b 58%,#202039);color:#f5f7f6;overflow:hidden}
+      .business-showcase:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;top:-210px;background:radial-gradient(circle,rgba(200,241,105,.16),transparent 68%);pointer-events:none}
+      .business-showcase .bs-kicker{color:#c8f169;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+      .business-showcase h2{max-width:760px;margin:16px 0;font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-.065em}
+      .business-showcase h2 span{color:#c8f169}
+      .business-showcase .bs-intro{max-width:640px;color:#bdc9ca;font-size:17px;line-height:1.7}
+      .business-showcase .bs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:44px 0}
+      .business-showcase .bs-card{position:relative;display:flex;flex-direction:column;min-height:255px;padding:24px;border:1px solid #3b4a4e;border-radius:20px;background:rgba(255,255,255,.045);transition:transform .25s,border-color .25s,background .25s}
+      .business-showcase .bs-card:hover{transform:translateY(-5px);border-color:#c8f169;background:rgba(255,255,255,.075)}
+      .business-showcase .bs-number{color:#c8f169;font-size:11px;letter-spacing:.12em;font-weight:800}
+      .business-showcase .bs-card h3{margin:28px 0 9px;font-size:22px;letter-spacing:-.04em}
+      .business-showcase .bs-card p{margin:0;color:#b5c2c5;font-size:14px;line-height:1.65}
+      .business-showcase .bs-card a{margin-top:auto;padding-top:22px;color:#c8f169;font-size:13px;font-weight:800}
+      .business-showcase .bs-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+      .business-showcase .bs-btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;border-radius:999px;background:#c8f169;color:#101820;font-weight:850;font-size:14px}
+      .business-showcase .bs-btn.secondary{border:1px solid #617176;background:transparent;color:#fff}
+      .business-showcase .bs-foot{margin-top:42px;padding-top:20px;border-top:1px solid #354449;color:#9eadaf;font-size:11px;letter-spacing:.12em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      @media(max-width:760px){.business-showcase{padding:72px 22px}.business-showcase .bs-grid{grid-template-columns:1fr}.business-showcase .bs-card{min-height:210px}}
+    `}</style>
+    <div className="bs-kicker">DU LABO AU PROJET · JOKA STUDIO</div>
+    <h2>On ne vous dit pas ce qu'on sait faire.<br/><span>On vous le fait essayer.</span></h2>
+    <p className="bs-intro">Des sites web, des interfaces et des expériences interactives conçus pour rendre votre activité plus visible et vos outils plus agréables à utiliser. Le laboratoire montre les possibilités ; votre projet leur donne un objectif.</p>
+    <div className="bs-grid">
+      <article className="bs-card"><span className="bs-number">01 / SITES WEB</span><h3>Une vitrine qui travaille pour vous.</h3><p>Un site rapide, adapté au mobile, qui présente vos services et transforme les visites en demandes de contact.</p><a href="business/demo-nettoyage.html">Voir un exemple de site ↗</a></article>
+      <article className="bs-card"><span className="bs-number">02 / INTERFACES</span><h3>Des outils qui répondent au doigt.</h3><p>Formulaires étape par étape, tableaux de bord, espaces clients et parcours conçus autour de vos vrais besoins.</p><a href="#business-showcase" onClick={e=>{e.preventDefault();document.querySelector('.library')?.scrollIntoView({behavior:'smooth'})}}>Explorer les interactions ↗</a></article>
+      <article className="bs-card"><span className="bs-number">03 / IDENTITÉ & MOTION</span><h3>Une expérience qu'on retient.</h3><p>Animations utiles, détails visuels, identité digitale et interactions sur mesure pour donner du caractère à votre marque.</p><a href="#business-showcase" onClick={e=>{e.preventDefault();document.querySelector('.studio')?.scrollIntoView({behavior:'smooth'})}}>Voir le labo en action ↗</a></article>
+    </div>
+    <div className="bs-actions"><a className="bs-btn" href="business/">Découvrir nos offres ↗</a><a className="bs-btn secondary" href="business/crm.html">Parler de mon projet ↗</a></div>
+    <div className="bs-foot"><span>CONÇU POUR ÊTRE TESTÉ, PAS JUSTE REGARDÉ.</span><span>JOKA STUDIO / 2026</span></div>
+  </section>;
+}
+
 function App(){
   const [dark,setDark]=useState(true),[page,setPage]=useState('playground'),[filter,setFilter]=useState('Tout'),[search,setSearch]=useState(''),[titleBurst,setTitleBurst]=useState(0),[introTear,setIntroTear]=useState(true),[chaos,setChaos]=useState(false);
   const chaosTimer=useRef(null);
@@ -343,15 +379,15 @@ function App(){
   return <div className={(dark?'app dark':'app light')+(chaos?' chaos-burst':'')}>
     {introTear&&<div className="intro-tear" aria-hidden="true"><div className="tear-top"/><div className="tear-bottom"/><div className="tear-center"><span className="tear-mark">j.</span><b>JOKA — LE LABO</b><small>ÇA SE DÉCHIRE, ÇA COMMENCE.</small><i><em/></i></div></div>}
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
-    <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><span className="brand-monogram">j.</span></span><span>JOKA<span className="brand-light"> — LE LABO</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='collection'?'active':''} onClick={()=>setPage('collection')}>Collection</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button><button onClick={()=>{window.location.href='business/'}}>Business</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
+    <header className="topbar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('playground')}}><span className="brand-mark"><span className="brand-monogram">j.</span></span><span>JOKA<span className="brand-light"> — LE LABO</span></span></a><nav className="main-nav"><button className={page==='playground'?'active':''} onClick={()=>setPage('playground')}>Laboratoire</button><button className={page==='collection'?'active':''} onClick={()=>setPage('collection')}>Collection</button><button className={page==='principles'?'active':''} onClick={()=>setPage('principles')}>Principes</button><button onClick={()=>document.getElementById("business-showcase")?.scrollIntoView({behavior:"smooth"})}>Projets</button></nav><div className="top-actions"><span className="version">V 3.0</span><button className="theme-button" onClick={()=>setDark(!dark)} aria-label="Changer le thème">{dark?<Sun size={17}/>:<Moon size={17}/>}</button></div></header>
     <main><AnimatePresence mode="wait" initial={false}>{page==='playground'?<motion.div key="playground" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={reduced?undefined:{opacity:0,y:-8}} transition={{duration:.28}}>
       <section className="hero hero-signature">
         <div className="hero-copy">
           <div className="eyebrow"><span className="pulse-dot"/> COIN DE TEST / OUVERT TARD</div>
           <h1>Je bidouille.<br/><motion.span key={titleBurst} className="gradient-text title-explosion" initial={{opacity:0}} animate={{opacity:1}}><span className="title-word">{'Ça bouge.'.split('').map((letter,i)=><motion.span className="title-letter" key={`${titleBurst}-${i}`} initial={{x:(i%2?1:-1)*(42+i*6),y:(i%3-1)*54,rotate:(i%2?1:-1)*(32+i*5),scale:.25,opacity:0}} animate={{x:0,y:0,rotate:0,scale:1,opacity:1}} transition={{type:'spring',stiffness:220,damping:12,delay:i*.055}}>{letter===' '?'\u00a0':letter}</motion.span>)}</span></motion.span></h1>
           <div className="hero-chaos-row"><button className="chaos-button" onClick={triggerChaos}><Zap size={15}/> FAIS N’IMPORTE QUOI <span>↗</span></button><button className="title-replay" onClick={()=>setTitleBurst(v=>v+1)}>REFAIRE EXPLOSER LE TITRE</button></div>
-          <p>Pas une agence. Pas une démo parfaite. Juste moi, du code, des idées qui me passent par la tête — et l’envie de voir ce qui se passe quand on appuie dessus.</p>
-          <div className="hero-meta"><span><Zap size={14}/> 12 trucs à tester</span><span><MousePointer2 size={14}/> Vas-y, touche.</span></div>
+          <p>Des sites web, des interfaces et des expériences digitales conçus pour les vrais projets. Ici, tu peux tester nos idées avant de nous confier la tienne.</p>
+          <div className="hero-meta"><span><Zap size={14}/> 12 expériences interactives</span><span><MousePointer2 size={14}/> Teste avant de choisir.</span></div>
           <div className="hero-signature-line"><span>FAIT À LA MAIN (ENFIN, PRESQUE)</span><span>JOKA521 / 2026</span></div>
         </div>
         <div className="hero-art" aria-label="Affiche dessinée à la main pour le labo Joka">
@@ -359,7 +395,7 @@ function App(){
           <div className="hero-art-caption">UN PETIT LABO<br/>SANS MODE D’EMPLOI</div>
           <div className="hero-art-index">FEUILLE 01 — J.</div>
         </div>
-      </section>  <Studio/><Figurine3D/>
+      </section>  <Studio/><Figurine3D/><BusinessShowcase/>
       <section className="notebook-section">
         <div className="notebook-heading"><span>QUELQUES NOTES EN VRAC</span><span>PAGE 02 / CARNET</span></div>
         <h2>J’aime quand<br/>ça <em>répond.</em></h2>
@@ -389,7 +425,7 @@ function App(){
       </section>
       <button className="back-button" onClick={()=>setPage('playground')}>Retour au labo <ArrowUpRight size={16}/></button>
     </motion.div>:page==='principles'?<motion.section key="principles" className="principles-page" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.28}}><div className="eyebrow"><span className="pulse-dot"/> NOTES DE DESIGN</div><h1>Le mouvement<br/><span className="gradient-text">a du sens.</span></h1><p className="principles-intro">Une bonne animation n’est pas là pour décorer. Elle explique, rassure et donne du rythme.</p><div className="principle-grid">{[{n:'01',t:'Retour visuel',d:'Chaque action mérite une réponse visible. L’interface confirme que le geste a été compris.'},{n:'02',t:'Continuité',d:'Les transitions préservent le contexte et aident à comprendre où l’on va.'},{n:'03',t:'Personnalité',d:'Un peu de rebond, une courbe bien choisie : la marque prend vie sans ralentir.'},{n:'04',t:'Accessibilité',d:'Respecter prefers-reduced-motion et ne jamais faire dépendre une action de l’animation.'}].map(p=><article className="principle-card" key={p.n}><span>{p.n}</span><h3>{p.t}</h3><p>{p.d}</p></article>)}</div><button className="back-button" onClick={()=>setPage('playground')}>Retour au laboratoire <ArrowUpRight size={16}/></button></motion.section>:null}</AnimatePresence></main>
-    <footer className="footer"><span>FAIT SANS PLAN DE CARRIÈRE</span><span>SI ÇA BOUGE, C’EST BON SIGNE.</span><span>JOKA521 / FIN DU CARNET</span></footer>
+    <footer className="footer"><span>JOKA STUDIO · CRÉATION DIGITALE</span><span>SI ÇA BOUGE, C’EST BON SIGNE.</span><span>DU LABO AU PROJET / 2026</span></footer>
   </div>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
