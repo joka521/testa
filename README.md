@@ -29,3 +29,12 @@ URL publique : https://joka521.github.io/testa/
 8. Hold to confirm
 9. Magnetic button
 10. Velocity tilt 3D
+
+
+## Module Business Rentable / Atelier Visible
+
+Le site commercial et sa démonstration sont intégrés dans `public/business/` et publiés sur la même origine :
+- `/testa/business/` — site commercial Atelier Visible.
+- `/testa/business/demo-nettoyage.html` — démonstration fictive.
+
+Les documents de lancement et le kit commercial sont conservés dans `docs/business-rentable/`. Le laboratoire TESTA reste l'application principale ; le lien « Business » ouvre le module commercial.
