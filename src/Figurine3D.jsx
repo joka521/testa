@@ -55,14 +55,12 @@ function buildRiggedTorso(material, root) {
     const shin = new THREE.Bone(); shin.name = side < 0 ? 'shin.L' : 'shin.R'; shin.position.set(0, -.52, 0); thigh.add(shin);
     bones.push(thigh, shin);
   }
-  const mesh = new THREE.SkinnedMesh(geometry, material);
-  mesh.add(hips);
+  // Keep the articulated hierarchy as ordinary scene objects.
+  // The former SkinnedMesh/Skeleton binding could leave an invalid bone reference
+  // during the first WebGL frame on some mobile browsers.
+  const mesh = new THREE.Mesh(geometry, material);
   root.add(mesh);
-  // Ensure every bone has a valid world matrix before calculating bind inverses.
-  root.updateMatrixWorld(true);
-  const skeleton = new THREE.Skeleton(bones);
-  mesh.bind(skeleton);
-  mesh.normalizeSkinWeights();
+  root.add(hips);
   return { bones, hips, spine, chest, neck, head, shoulderBones };
 }
 
