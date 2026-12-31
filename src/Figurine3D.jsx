@@ -55,9 +55,14 @@ function buildRiggedTorso(material, root) {
     const shin = new THREE.Bone(); shin.name = side < 0 ? 'shin.L' : 'shin.R'; shin.position.set(0, -.52, 0); thigh.add(shin);
     bones.push(thigh, shin);
   }
-  const skeleton = new THREE.Skeleton(bones);
   const mesh = new THREE.SkinnedMesh(geometry, material);
-  mesh.add(hips); mesh.bind(skeleton); root.add(mesh);
+  mesh.add(hips);
+  root.add(mesh);
+  // Ensure every bone has a valid world matrix before calculating bind inverses.
+  root.updateMatrixWorld(true);
+  const skeleton = new THREE.Skeleton(bones);
+  mesh.bind(skeleton);
+  mesh.normalizeSkinWeights();
   return { bones, hips, spine, chest, neck, head, shoulderBones };
 }
 
@@ -180,6 +185,8 @@ export default function Figurine3D() {
       for(let pass=0;pass<2;pass++)for(let y=0;y<=rows;y++)for(let x=0;x<=cols;x++){const i=(y*(cols+1)+x)*3;for(const [nx,ny] of [[x+1,y],[x,y+1]]){if(nx>cols||ny>rows)continue;const j=(ny*(cols+1)+nx)*3,dx=p[j]-p[i],dy=p[j+1]-p[i+1],dz=p[j+2]-p[i+2],dist=Math.hypot(dx,dy,dz)||1,target=ny===y?cloth.width/cols:cloth.height/rows,diff=(dist-target)/dist*.5;if(y!==0){p[i]+=dx*diff;p[i+1]+=dy*diff;p[i+2]+=dz*diff;}if(ny!==0){p[j]-=dx*diff;p[j+1]-=dy*diff;p[j+2]-=dz*diff;}}}
       cloth.cloth.geometry.attributes.position.needsUpdate=true;cloth.cloth.geometry.computeVertexNormals();
       fogMat.uniforms.uTime.value=t*.001;
+      // Keep the rig hierarchy and all bone world matrices current before rendering.
+      root.updateMatrixWorld(true);
       composer.render();
     }; tick(0);
     return()=>{cancelAnimationFrame(frame);ro.disconnect();renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up);renderer.domElement.removeEventListener('pointercancel',up);scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{Object.values(m).forEach(v=>{if(v&&v.isTexture)v.dispose();});m.dispose();});}});composer.dispose();renderer.dispose();if(renderer.domElement.parentNode===host)host.removeChild(renderer.domElement);sceneRef.current=null;};
