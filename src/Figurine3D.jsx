@@ -200,4 +200,3 @@ export default function Figurine3D() {
   </section>;
 }
 
-export default Figurine3D;
