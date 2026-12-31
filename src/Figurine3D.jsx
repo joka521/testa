@@ -109,7 +109,7 @@ export default function Figurine3D() {
     const capsule = (parent, mat, p, r, len) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 7, 14), mat); m.position.set(...p); m.castShadow = true; parent.add(m); return m; };
     const torsoRig = buildRiggedTorso(mats.cloth, root);
     // Hood, neck and face are grouped to the head bone for natural head motion.
-    const headGroup = new THREE.Group(); headGroup.position.set(0, 2.12, 0); torsoRig.head.add(headGroup);
+    const headGroup = new THREE.Group(); headGroup.position.set(0, 0, 0); torsoRig.head.add(headGroup);
     sphere(headGroup,mats.skin,[0,.17,.005],[.39,.49,.34]);
     sphere(headGroup,mats.hair,[0,.52,-.015],[.405,.245,.36]); sphere(headGroup,mats.hair,[0,.63,-.015],[.34,.18,.32]);
     for(let i=0;i<13;i++){const x=-.34+(i%7)*.113,y=.55+Math.sin(i*1.7)*.075;sphere(headGroup,mats.hair,[x,y,.015],[.085,.11,.09]);}
